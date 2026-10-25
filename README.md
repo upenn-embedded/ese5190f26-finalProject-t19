@@ -68,8 +68,8 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 **6.2 Functionality**
 
-| ID     | Requirement                                                                                                                         | Validation                                                                                                           |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| ID     | Requirement                                                                                                                        | Validation                                                                                                           |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | HRS-01 | The system shall accept a controlled analog ECG signal on ATmega328PB PC0/ADC0 without exceeding the configured ADC voltage range. | Probe AD3 signal with an oscilloscope and measure max/min voltage at the ADC pin before connection and during tests. |
 | HRS-02 | The system shall integrate an Adafruit TMP119 digital temperature sensor connected to the MCU I2C bus.                             | Read sensor ID / temperature register and capture successful I2C transactions.                                       |
 | HRS-03 | The system shall include a 20 x 4 character LCD driven by an I2C/SPI backpack configured for I2C operation.                        | Verify four-line display output and I2C transactions while the temperature sensor is connected.                      |
@@ -119,7 +119,7 @@ Present validation evidence for the system hardware and software requirements, i
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
-Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
+Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7 
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
