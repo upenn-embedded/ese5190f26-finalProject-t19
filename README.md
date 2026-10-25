@@ -28,18 +28,21 @@ Have you ever been tired of looking at the same old doctor every time you get si
 
 ECG signals are measurements of the total extracellular change in voltage during a heart contraction. The components of the ECG can be seen below. The P wave represents atrial depolarization (contraction) while the QRS Complex represents ventricular depolarization (contraction). The T wave represents ventricular repolarization (relaxation). A periodic rhythm of these waves in the shown order represent normal heart behavior. Often, however, heart diseases might disturb the periodic rhythm of the heart, making the ECG monitor produce a different wave/period pattern (arrhythmia). Our device will measure the interval between waves and period to try to predict whether the patient shows healthy heart behavior. If the patient does not have correct behavior, our device will try to predict what disease the patient might have.
 
-<img width="924" height="768" alt="image" src="https://github.com/user-attachments/assets/c274d7b8-baf3-4c9e-b1c4-682ea66cc7f8" />
+![1792970112485](image/README/1792970112485.png)
 
 Figure 1: Components of the ECG Wave
 
 ### 3. System Block Diagram
 
-<img width="1692" height="1274" alt="image" src="https://github.com/user-attachments/assets/4ca8aeff-b9e5-41ae-a503-1220bdb1e203" />
+![1792970151482](image/README/1792970151482.png)
+
+Figure 2: EVE's System Block Diagram
 
 ### 4. Design Sketches
 
-<img width="1154" height="576" alt="image" src="https://github.com/user-attachments/assets/6f453dcd-35ce-4340-b517-0d405ecdbe3f" />
-Figure 2: Concept sketch: the AD3 supplies test waveforms, EVE processes them, and the computer shows the UI and the AI explanation.
+![1792970172471](image/README/1792970172471.png)
+
+Figure 3: EVE's First Design Sketch
 
 ### 5. Software Requirements Specification (SRS)
 
@@ -80,20 +83,20 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 ### 7. Bill of Materials (BOM)
 
-| Part Role | Part Description | Manufacturer | Part Number (MPN) | Interface to MCU | MCU Pins Assigned | Distributor | Cost |
-|---|---|---|---|---|---|---|---:|
-| Miscellaneous | LED Illuminated Pushbutton – 30mm Square | Adafruit Industries | 491 | GPIO | PD2 / PCINT18 | Adafruit | $3.95 |
-| Sensor (Input) | Adafruit TMP119 | Adafruit Industries | 6482 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $14.95 |
-| Actuator (Output) | Standard LCD 20×4 + extras – white on blue | Adafruit Industries | 198 | Via backpack | N/A | Adafruit | $17.95 |
-| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic | Adafruit Industries | 292 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $9.95 |
-| Sensor (Input) | SparkFun Single Lead Heart Rate Monitor | SparkFun Electronics | SEN-12650 | ADC | PC0 / ADC0 | SparkFun | $24.41 |
-| Actuator (Output) | Piezo Buzzer – PS1240 | Adafruit Industries | 160 (PS1240) | PWM | PD6 / OC0A | Adafruit | $1.50 |
-| Miscellaneous | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92 | STMicroelectronics | L4931-3.3 TO-92 (exact MPN TBD) | N/A | Power rails and common GND | Adafruit | $1.50 |
-| Miscellaneous | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries | 4288 | N/A | Power rails and common GND | Adafruit | $26.95 |
-| Miscellaneous | USB Micro-B Breakout Board | Adafruit Industries | 1833 | N/A | Power rails and common GND | Adafruit | $1.95 |
-| Miscellaneous | 5V 2A Switching Power Supply with USB-A Connector | Adafruit Industries | 1994 | N/A | Power rails and common GND | Adafruit | $7.95 |
-| Miscellaneous | USB Type A Plug Breakout Cable with Female Jumpers | Adafruit Industries | 4448 | N/A | Power rails and common GND | Adafruit | $1.95 |
-| **Total** | | | | | | | **$113.01** |                                                                           |
+| Part Role         | Part Description                                             | Manufacturer         | Part Number (MPN)               | Interface to MCU | MCU Pins Assigned          | Distributor |              Cost |
+| ----------------- | ------------------------------------------------------------ | -------------------- | ------------------------------- | ---------------- | -------------------------- | ----------- | ----------------: |
+| Miscellaneous     | LED Illuminated Pushbutton – 30mm Square                    | Adafruit Industries  | 491                             | GPIO             | PD2 / PCINT18              | Adafruit    |             $3.95 |
+| Sensor (Input)    | Adafruit TMP119                                              | Adafruit Industries  | 6482                            | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |            $14.95 |
+| Actuator (Output) | Standard LCD 20×4 + extras – white on blue                 | Adafruit Industries  | 198                             | Via backpack     | N/A                        | Adafruit    |            $17.95 |
+| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic        | Adafruit Industries  | 292                             | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |             $9.95 |
+| Sensor (Input)    | SparkFun Single Lead Heart Rate Monitor                      | SparkFun Electronics | SEN-12650                       | ADC              | PC0 / ADC0                 | SparkFun    |            $24.41 |
+| Actuator (Output) | Piezo Buzzer – PS1240                                       | Adafruit Industries  | 160 (PS1240)                    | PWM              | PD6 / OC0A                 | Adafruit    |             $1.50 |
+| Miscellaneous     | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92       | STMicroelectronics   | L4931-3.3 TO-92 (exact MPN TBD) | N/A              | Power rails and common GND | Adafruit    |             $1.50 |
+| Miscellaneous     | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries  | 4288                            | N/A              | Power rails and common GND | Adafruit    |            $26.95 |
+| Miscellaneous     | USB Micro-B Breakout Board                                   | Adafruit Industries  | 1833                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 |
+| Miscellaneous     | 5V 2A Switching Power Supply with USB-A Connector            | Adafruit Industries  | 1994                            | N/A              | Power rails and common GND | Adafruit    |             $7.95 |
+| Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers           | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 |
+| **Total**   |                                                              |                      |                                 |                  |                            |             | **$113.01** |
 
 Link to BOM: https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing
 
@@ -119,14 +122,13 @@ Present validation evidence for the system hardware and software requirements, i
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
-
 Distribution:
 
-| Member | Primary ownership |
-|---|---|
-| **Juan Ricardo** | **Embedded design (lead):** firmware architecture and integration, Timer1/ADC sampling, ring buffer, filtering, R-peak detection, R–R/BPM, rhythm flags, buzzer alarm; circuit wiring and power rails; AD8232 bring-up (Phase 2). |
+| Member                 | Primary ownership                                                                                                                                                                                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Juan Ricardo** | **Embedded design (lead):** firmware architecture and integration, Timer1/ADC sampling, ring buffer, filtering, R-peak detection, R–R/BPM, rhythm flags, buzzer alarm; circuit wiring and power rails; AD8232 bring-up (Phase 2).                                                                                  |
 | **Xicheng Wang** | **Software development and AI:** Spring Boot backend (serial reader, packet parsing, session storage and replay, OpenAI API integration) and React web UI (live waveform, measurements, plain-language explanations). **Embedded design (part):** USART driver and UART packet protocol on the firmware side. |
-| **Eric** | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce. |
+| **Eric**         | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce.                                                                                                                      |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
