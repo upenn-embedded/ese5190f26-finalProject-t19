@@ -119,6 +119,14 @@ Present validation evidence for the system hardware and software requirements, i
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
+Distribution:
+
+| Member | Primary ownership |
+|---|---|
+| **Juan Ricardo** | **Embedded design (lead):** firmware architecture and integration, Timer1/ADC sampling, ring buffer, filtering, R-peak detection, R–R/BPM, rhythm flags, buzzer alarm; circuit wiring and power rails; AD8232 bring-up (Phase 2). |
+| **Xicheng Wang** | **Software development and AI:** Spring Boot backend (serial reader, packet parsing, session storage and replay, OpenAI API integration) and React web UI (live waveform, measurements, plain-language explanations). **Embedded design (part):** USART driver and UART packet protocol on the firmware side. |
+| **Eric** | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce. |
+
 Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
