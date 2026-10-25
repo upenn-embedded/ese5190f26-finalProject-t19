@@ -4,11 +4,11 @@
 
 **Team Name: The Resistance**
 
-| Team Member Name | Email Address       |
-|------------------|---------------------|
-| Juan Ricardo        | juanvazg@engineering.upenn.edu |
-| Xicheng Wang        | wangxc6@engineering.upenn.edu  |
-| Eric Yao            | yaoe@engineering.upenn.edu     |
+| Team Member Name | Email Address                  |
+| ---------------- | ------------------------------ |
+| Juan Ricardo     | juanvazg@engineering.upenn.edu |
+| Xicheng Wang     | wangxc6@engineering.upenn.edu  |
+| Eric Yao         | yaoe@engineering.upenn.edu     |
 
 **GitHub Repository URL: https://github.com/upenn-embedded/ese5190f26-finalProject-t19**
 
@@ -17,12 +17,14 @@
 ## Final Project Proposal
 
 ### 1. Abstract
+
 We will develop a medical device that will interpret a patient’s condition by analyzing the patient's ECG in realtime, as well as the patient’s temperature. The interpretation of ECG diagrams is one of the hardest diagnosis situations in medicine, due to the diversity of ECG signals that a body can produce. Thus, we will develop a UI assisted with a OpenAI API to provide a framework medical experts could use to get second opinions on their original interpretations of the patient’s symptoms. We intend to test our device by running controlled simulated “healthy” and “diseased” ECG waves and determining whether or not our medical device can obtain reasonable predictions in different cases.
 
 ### 2. Motivation
+
 Have you ever been tired of looking at the same old doctor every time you get sick? Maybe you have a child who is scared of that same doctor. Introducing EVE, the medical assistant of the future! Introduction aside, the motivation from this project comes from the opportunity of fostering AI in a medical context, to provide patients with a more personalized diagnosis. This is where the idea of EVE comes from. Normally, a doctor has the responsibility of interpreting ECG readings to understand what is happening with a patient. However, people make mistakes. A study found out that approximately 371,000 medical errors result in deaths, and 424,000 lead to permanent disability yearly in the US (Newman-Toker et al., 2024). Utilizing AI as a second opinion tool for experts might help decrease the number of medical errors in the field and could save lives. Therefore, we decided to contribute into the AI-assisted diagnosis field by introducing EVE. Thus, the goal of our device is to measure distances and appearances of waves in ECG monitors as well as temperature to make an attempt to give a diagnosis that could be used as a second opinion by a medical expert.
 
-##2.1 Some Biological Background:
+###2.1 Some Biological Background:
 
 ECG signals are measurements of the total extracellular change in voltage during a heart contraction. The components of the ECG can be seen below. The P wave represents atrial depolarization (contraction) while the QRS Complex represents ventricular depolarization (contraction). The T wave represents ventricular repolarization (relaxation). A periodic rhythm of these waves in the shown order represent normal heart behavior. Often, however, heart diseases might disturb the periodic rhythm of the heart, making the ECG monitor produce a different wave/period pattern (arrhythmia). Our device will measure the interval between waves and period to try to predict whether the patient shows healthy heart behavior. If the patient does not have correct behavior, our device will try to predict what disease the patient might have.
 
@@ -30,12 +32,12 @@ ECG signals are measurements of the total extracellular change in voltage during
 
 Figure 1: Components of the ECG Wave
 
-
 ### 3. System Block Diagram
+
 <img width="1692" height="1274" alt="image" src="https://github.com/user-attachments/assets/4ca8aeff-b9e5-41ae-a503-1220bdb1e203" />
 
-
 ### 4. Design Sketches
+
 <img width="1154" height="576" alt="image" src="https://github.com/user-attachments/assets/6f453dcd-35ce-4340-b517-0d405ecdbe3f" />
 Figure 2: Concept sketch: the AD3 supplies test waveforms, EVE processes them, and the computer shows the UI and the AI explanation.
 
@@ -47,16 +49,16 @@ ADC — analog-to-digital converter; ECG — electrocardiogram; BPM — beats pe
 
 **5.2 Functionality**
 
-| ID | Requirement | Validation |
-|---|---|---|
-| SRS-01 | The firmware shall sample the ECG analog input at a rate of at least 250 samples/s using timer-controlled ADC sampling. | Apply a known test waveform, measure sampling intervals using a debug GPIO and oscilloscope, and verify the recorded sample count. |
-| SRS-02 | For stable periodic simulated ECG inputs at 60, 90, and 120 BPM, the firmware shall estimate heart rate with an error of no more than ±5 BPM within 10 seconds of waveform stabilization. | Run the three AD3 presets, compare calculated BPM values with the known generator settings and record measurement errors. |
-| SRS-03 | The firmware shall detect R-wave peaks and calculate R–R intervals from valid periodic simulated ECG signals, with a measurement error of no more than 20 ms. | Capture reference ECG timing signals and recorded R–R intervals, compare measured intervals against reference values. |
-| SRS-04 | The firmware shall acquire temperature measurements from the TMP119 sensor via I2C and update temperature readings and ECG status on the LCD at least once every 5 seconds while the corresponding functions are enabled. | Monitor I2C transactions and LCD updates, verify displayed readings and update intervals using known sensor values and timestamps. |
-| SRS-05 | The ECG and temperature control buttons shall independently toggle their respective functions, with exactly one accepted state transition per deliberate button press. | Perform 20 button presses per control and log the resulting state transitions, verify that no unintended additional toggles occur. |
-| SRS-06 | The firmware shall continuously transmit ECG samples to the computer via UART at a rate of at least 250 samples/s, without sample loss during a 60-second test. | Capture UART data for 60 seconds, verify sample counts, data integrity, and continuity using sample sequence numbers. |
-| SRS-07 | The computer UI shall display key ECG measurements, including heart rate (BPM), R–R intervals, temperature, and device status, updating the displayed values within 2 seconds of receiving new data. | Transmit known test measurements through UART and verify that the UI correctly displays the received values and updates them within 2 seconds. |
-| SRS-08 | The computer application shall support recording, storing, retrieving, and replaying complete ECG test sessions, including measurement data and associated timestamps. | Record a simulated ECG test session, save and reload the data, and verify that the retrieved measurements and timestamps match the original records. |
+| ID     | Requirement                                                                                                                                                                                                               | Validation                                                                                                                                           |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SRS-01 | The firmware shall sample the ECG analog input at a rate of at least 250 samples/s using timer-controlled ADC sampling.                                                                                                   | Apply a known test waveform, measure sampling intervals using a debug GPIO and oscilloscope, and verify the recorded sample count.                   |
+| SRS-02 | For stable periodic simulated ECG inputs at 60, 90, and 120 BPM, the firmware shall estimate heart rate with an error of no more than ±5 BPM within 10 seconds of waveform stabilization.                                | Run the three AD3 presets, compare calculated BPM values with the known generator settings and record measurement errors.                            |
+| SRS-03 | The firmware shall detect R-wave peaks and calculate R–R intervals from valid periodic simulated ECG signals, with a measurement error of no more than 20 ms.                                                            | Capture reference ECG timing signals and recorded R–R intervals, compare measured intervals against reference values.                               |
+| SRS-04 | The firmware shall acquire temperature measurements from the TMP119 sensor via I2C and update temperature readings and ECG status on the LCD at least once every 5 seconds while the corresponding functions are enabled. | Monitor I2C transactions and LCD updates, verify displayed readings and update intervals using known sensor values and timestamps.                   |
+| SRS-05 | The ECG and temperature control buttons shall independently toggle their respective functions, with exactly one accepted state transition per deliberate button press.                                                    | Perform 20 button presses per control and log the resulting state transitions, verify that no unintended additional toggles occur.                   |
+| SRS-06 | The firmware shall continuously transmit ECG samples to the computer via UART at a rate of at least 250 samples/s, without sample loss during a 60-second test.                                                           | Capture UART data for 60 seconds, verify sample counts, data integrity, and continuity using sample sequence numbers.                                |
+| SRS-07 | The computer UI shall display key ECG measurements, including heart rate (BPM), R–R intervals, temperature, and device status, updating the displayed values within 2 seconds of receiving new data.                     | Transmit known test measurements through UART and verify that the UI correctly displays the received values and updates them within 2 seconds.       |
+| SRS-08 | The computer application shall support recording, storing, retrieving, and replaying complete ECG test sessions, including measurement data and associated timestamps.                                                    | Record a simulated ECG test session, save and reload the data, and verify that the retrieved measurements and timestamps match the original records. |
 
 ### 6. Hardware Requirements Specification (HRS)
 
@@ -66,55 +68,54 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 **6.2 Functionality**
 
-| ID | Requirement | Validation |
-|---|---|---|
+| ID     | Requirement                                                                                                                         | Validation                                                                                                           |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | HRS-01 | The system should accept a controlled analog ECG signal on ATmega328PB PC0/ADC0 without exceeding the configured ADC voltage range. | Probe AD3 signal with an oscilloscope and measure max/min voltage at the ADC pin before connection and during tests. |
-| HRS-02 | The system should integrate an Adafruit TMP119 digital temperature sensor connected to the MCU I2C bus. | Read sensor ID / temperature register and capture successful I2C transactions. |
-| HRS-03 | The system should include a 20 x 4 character LCD driven by an I2C/SPI backpack configured for I2C operation. | Verify four-line display output and I2C transactions while the temperature sensor is connected. |
-| HRS-04 | The system should expose two independent pushbutton inputs for ECG recording and temperature reading. | Probe PD2 and PD3 during presses and confirm clean, detectable logic transitions. |
-| HRS-05 | The system should include a visually observable status LED driven by an MCU GPIO output. | Toggle PB1 and inspect LED behavior; measure LED current and verify safe drive levels. |
-| HRS-06 | The hardware should support an MCU-to-computer UART connection for sending measurement data. | Perform a serial-loop or host-receive test and confirm data arrives without framing errors. |
-| HRS-07 | All connected devices should receive supply and logic levels compatible with their respective board specifications. | Measure powered rails and I2C-high levels; compare against exact component datasheets before full integration. |
-
+| HRS-02 | The system should integrate an Adafruit TMP119 digital temperature sensor connected to the MCU I2C bus.                             | Read sensor ID / temperature register and capture successful I2C transactions.                                       |
+| HRS-03 | The system should include a 20 x 4 character LCD driven by an I2C/SPI backpack configured for I2C operation.                        | Verify four-line display output and I2C transactions while the temperature sensor is connected.                      |
+| HRS-04 | The system should expose two independent pushbutton inputs for ECG recording and temperature reading.                               | Probe PD2 and PD3 during presses and confirm clean, detectable logic transitions.                                    |
+| HRS-05 | The system should include a visually observable status LED driven by an MCU GPIO output.                                            | Toggle PB1 and inspect LED behavior; measure LED current and verify safe drive levels.                               |
+| HRS-06 | The hardware should support an MCU-to-computer UART connection for sending measurement data.                                        | Perform a serial-loop or host-receive test and confirm data arrives without framing errors.                          |
+| HRS-07 | All connected devices should receive supply and logic levels compatible with their respective board specifications.                 | Measure powered rails and I2C-high levels; compare against exact component datasheets before full integration.       |
 
 ### 7. Bill of Materials (BOM)
-| Part Role | Part Description | Manufacturer | Part Number (MPN) | Interface to MCU | MCU Pins Assigned | Distributor | Cost | URL |
-|---|---|---|---|---|---|---|---:|---|
-| Miscellaneous | LED Illuminated Pushbutton – 30mm Square | Adafruit Industries | 491 | GPIO | PD2 / PCINT18 | Adafruit | $3.95 | https://www.adafruit.com/product/491 |
-| Sensor (Input) | Adafruit TMP119 | Adafruit Industries | 6482 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $14.95 | https://www.adafruit.com/product/6482 |
-| Actuator (Output) | Standard LCD 20×4 + extras – white on blue | Adafruit Industries | 198 | Via backpack | N/A | Adafruit | $17.95 | https://www.adafruit.com/product/198 |
-| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic | Adafruit Industries | 292 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $9.95 | https://www.adafruit.com/product/292 |
-| Sensor (Input) | SparkFun Single Lead Heart Rate Monitor | SparkFun Electronics | SEN-12650 | ADC | PC0 / ADC0 | SparkFun | $24.41 | https://www.sparkfun.com/sparkfun-single-lead-heart-rate-monitor-ad8232.html |
-| Actuator (Output) | Piezo Buzzer – PS1240 | Adafruit Industries | 160 (PS1240) | PWM | PD6 / OC0A | Adafruit | $1.50 | https://www.adafruit.com/product/160 |
-| Miscellaneous | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92 | STMicroelectronics | L4931-3.3 TO-92 (exact MPN TBD) | N/A | Power rails and common GND | Adafruit | $1.50 | https://www.adafruit.com/product/2166 |
-| Miscellaneous | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries | 4288 | N/A | Power rails and common GND | Adafruit | $26.95 | https://www.adafruit.com/product/4288 |
-| Miscellaneous | USB Micro-B Breakout Board | Adafruit Industries | 1833 | N/A | Power rails and common GND | Adafruit | $1.95 | https://www.adafruit.com/product/1833 |
-| Miscellaneous | 5V 2A Switching Power Supply with USB-A Connector | Adafruit Industries | 1994 | N/A | Power rails and common GND | Adafruit | $7.95 | https://www.adafruit.com/product/1994 |
-| Miscellaneous | USB Type A Plug Breakout Cable with Female Jumpers | Adafruit Industries | 4448 | N/A | Power rails and common GND | Adafruit | $1.95 | https://www.adafruit.com/product/4448 |
-| **Total** | | | | | | | **$113.01** | |
+
+| Part Role         | Part Description                                             | Manufacturer         | Part Number (MPN)               | Interface to MCU | MCU Pins Assigned          | Distributor |              Cost | URL                                                                          |
+| ----------------- | ------------------------------------------------------------ | -------------------- | ------------------------------- | ---------------- | -------------------------- | ----------- | ----------------: | ---------------------------------------------------------------------------- |
+| Miscellaneous     | LED Illuminated Pushbutton – 30mm Square                    | Adafruit Industries  | 491                             | GPIO             | PD2 / PCINT18              | Adafruit    |             $3.95 | https://www.adafruit.com/product/491                                         |
+| Sensor (Input)    | Adafruit TMP119                                              | Adafruit Industries  | 6482                            | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |            $14.95 | https://www.adafruit.com/product/6482                                        |
+| Actuator (Output) | Standard LCD 20×4 + extras – white on blue                 | Adafruit Industries  | 198                             | Via backpack     | N/A                        | Adafruit    |            $17.95 | https://www.adafruit.com/product/198                                         |
+| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic        | Adafruit Industries  | 292                             | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |             $9.95 | https://www.adafruit.com/product/292                                         |
+| Sensor (Input)    | SparkFun Single Lead Heart Rate Monitor                      | SparkFun Electronics | SEN-12650                       | ADC              | PC0 / ADC0                 | SparkFun    |            $24.41 | https://www.sparkfun.com/sparkfun-single-lead-heart-rate-monitor-ad8232.html |
+| Actuator (Output) | Piezo Buzzer – PS1240                                       | Adafruit Industries  | 160 (PS1240)                    | PWM              | PD6 / OC0A                 | Adafruit    |             $1.50 | https://www.adafruit.com/product/160                                         |
+| Miscellaneous     | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92       | STMicroelectronics   | L4931-3.3 TO-92 (exact MPN TBD) | N/A              | Power rails and common GND | Adafruit    |             $1.50 | https://www.adafruit.com/product/2166                                        |
+| Miscellaneous     | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries  | 4288                            | N/A              | Power rails and common GND | Adafruit    |            $26.95 | https://www.adafruit.com/product/4288                                        |
+| Miscellaneous     | USB Micro-B Breakout Board                                   | Adafruit Industries  | 1833                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 | https://www.adafruit.com/product/1833                                        |
+| Miscellaneous     | 5V 2A Switching Power Supply with USB-A Connector            | Adafruit Industries  | 1994                            | N/A              | Power rails and common GND | Adafruit    |             $7.95 | https://www.adafruit.com/product/1994                                        |
+| Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers           | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 | https://www.adafruit.com/product/4448                                        |
+| **Total**   |                                                              |                      |                                 |                  |                            |             | **$113.01** |                                                                              |
 
 Link to BOM: https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing
 
 ### 8. Final Demo Goals
 
-We will demonstrate our design by following these general steps: 
-Power on EVE, and show the LCD initialization, LED status, and explain what the LCD is displaying 
-We will connect the AD3 signal generator, inject a known 60, 90, and/or 120 BPM  ECG waveform. Demonstrate timer-controlled ECG sampling and show the calculated heart rate and R-R interval, comparing them against known generator values.  
-Change the generator to a second known waveform or abnormal simulation to show that EVE tracks the changed signal and changes the measured features/values. 
-Demonstrate the pushdown buttons (temperature and ECG measurement) and show changes on the LCD 
-Show EVE transmitting ECG samples and measurements over UART in the computer UI. Demonstrate that the UI displays the heart rate, R-R interval, temperature, and device status, and demonstrate recording and replaying a simulated ECG test session. If implemented, present optional AI assisted explanation. 
+We will demonstrate our design by following these general steps:
+Power on EVE, and show the LCD initialization, LED status, and explain what the LCD is displaying
+We will connect the AD3 signal generator, inject a known 60, 90, and/or 120 BPM  ECG waveform. Demonstrate timer-controlled ECG sampling and show the calculated heart rate and R-R interval, comparing them against known generator values.
+Change the generator to a second known waveform or abnormal simulation to show that EVE tracks the changed signal and changes the measured features/values.
+Demonstrate the pushdown buttons (temperature and ECG measurement) and show changes on the LCD
+Show EVE transmitting ECG samples and measurements over UART in the computer UI. Demonstrate that the UI displays the heart rate, R-R interval, temperature, and device status, and demonstrate recording and replaying a simulated ECG test session. If implemented, present optional AI assisted explanation.
 Present validation evidence for the system hardware and software requirements, including ECG sampling rate, BPM and R-R accuracy, UART data continuity, I2C communication, button operation, and appropriate supply/logic levels using recorded data, oscilloscope measurements, and logic analyzer captures.
-
 
 ### 9. Sprint Planning
 
-| Milestone | Goals | Completion Criteria |
-|---|---|---|
-| **Parts & Architecture Review** | Finalize BOM, power requirements, pin assignments, timer/ADC configuration, and major hardware connections. Get all needed components. | Major components are available and usable. Pin allocation, power plan, and overall system architecture are finalized. |
-| **Sprint 1 (Nov 13): Subsystem Bring-Up** | Implement timer-controlled ADC acquisition from the AD3 signal generator. Bring up the TMP119 and LCD over I²C, and implement the ECG/temperature pushbuttons and status LED. | ECG signals can be sampled successfully, and all components (temperature sensor, LCD, buttons, LED) function independently. |
-| **Sprint 2 (Nov 20): MVP, Processing & Integration** | Implement R-peak detection, heart-rate and R-R interval calculations, UART streaming, and a basic computer UI. Integrate the individual hardware and firmware subsystems. | EVE can acquire a simulated ECG waveform, calculate relevant measurements, display local information, and transmit data to the computer as an integrated system. |
-| **Final Integration** | Complete session recording/replay functionality, refine the UI, complete the enclosure, and implement AI-assisted explanation if time permits. | All major hardware and software features operate together reliably. |
-| **Final Validation & Demo Prep** | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end. |
+| Milestone                                                  | Goals                                                                                                                                                                                  | Completion Criteria                                                                                                                                              |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Parts & Architecture Review**                      | Finalize BOM, power requirements, pin assignments, timer/ADC configuration, and major hardware connections. Get all needed components.                                                 | Major components are available and usable. Pin allocation, power plan, and overall system architecture are finalized.                                            |
+| **Sprint 1 (Nov 13): Subsystem Bring-Up**            | Implement timer-controlled ADC acquisition from the AD3 signal generator. Bring up the TMP119 and LCD over I²C, and implement the ECG/temperature pushbuttons and status LED.         | ECG signals can be sampled successfully, and all components (temperature sensor, LCD, buttons, LED) function independently.                                      |
+| **Sprint 2 (Nov 20): MVP, Processing & Integration** | Implement R-peak detection, heart-rate and R-R interval calculations, UART streaming, and a basic computer UI. Integrate the individual hardware and firmware subsystems.              | EVE can acquire a simulated ECG waveform, calculate relevant measurements, display local information, and transmit data to the computer as an integrated system. |
+| **Final Integration**                                | Complete session recording/replay functionality, refine the UI, complete the enclosure, and implement AI-assisted explanation if time permits.                                         | All major hardware and software features operate together reliably.                                                                                              |
+| **Final Validation & Demo Prep**                     | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end.                                                |
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
@@ -166,8 +167,8 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 ### 4. Conclusion
 
-
 ## References
+
 [1] D. E. Newman-Toker et al., “Burden of serious harms from diagnostic error in the USA,” BMJ Quality & Safety, vol. 33, no. 2, pp. 109–120, 2024.
 [2] J. Pan and W. J. Tompkins, “A real-time QRS detection algorithm,” IEEE Transactions on Biomedical Engineering, vol. BME-32, no. 3, pp. 230–236, 1985.
 [3] Microchip Technology, ATmega328PB Data Sheet.
