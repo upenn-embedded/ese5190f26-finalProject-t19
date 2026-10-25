@@ -128,8 +128,6 @@ Distribution:
 | **Xicheng Wang** | **Software development and AI:** Spring Boot backend (serial reader, packet parsing, session storage and replay, OpenAI API integration) and React web UI (live waveform, measurements, plain-language explanations). **Embedded design (part):** USART driver and UART packet protocol on the firmware side. |
 | **Eric** | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce. |
 
-Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
-
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
 ## Sprint Review #1
