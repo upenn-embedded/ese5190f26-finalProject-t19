@@ -98,7 +98,7 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 | Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers           | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 |
 | **Total**   |                                                              |                      |                                 |                  |                            |             | **$113.01** |
 
-Link to BOM: https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing
+Link to BOM: [https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing]()
 
 ### 8. Final Demo Goals
 
