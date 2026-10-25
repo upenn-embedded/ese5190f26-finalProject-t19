@@ -78,19 +78,43 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 
 ### 7. Bill of Materials (BOM)
+| Part Role | Part Description | Manufacturer | Part Number (MPN) | Interface to MCU | MCU Pins Assigned | Distributor | Cost | URL |
+|---|---|---|---|---|---|---|---:|---|
+| Miscellaneous | LED Illuminated Pushbutton – 30mm Square | Adafruit Industries | 491 | GPIO | PD2 / PCINT18 | Adafruit | $3.95 | https://www.adafruit.com/product/491 |
+| Sensor (Input) | Adafruit TMP119 | Adafruit Industries | 6482 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $14.95 | https://www.adafruit.com/product/6482 |
+| Actuator (Output) | Standard LCD 20×4 + extras – white on blue | Adafruit Industries | 198 | Via backpack | N/A | Adafruit | $17.95 | https://www.adafruit.com/product/198 |
+| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic | Adafruit Industries | 292 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $9.95 | https://www.adafruit.com/product/292 |
+| Sensor (Input) | SparkFun Single Lead Heart Rate Monitor | SparkFun Electronics | SEN-12650 | ADC | PC0 / ADC0 | SparkFun | $24.41 | https://www.sparkfun.com/sparkfun-single-lead-heart-rate-monitor-ad8232.html |
+| Actuator (Output) | Piezo Buzzer – PS1240 | Adafruit Industries | 160 (PS1240) | PWM | PD6 / OC0A | Adafruit | $1.50 | https://www.adafruit.com/product/160 |
+| Miscellaneous | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92 | STMicroelectronics | L4931-3.3 TO-92 (exact MPN TBD) | N/A | Power rails and common GND | Adafruit | $1.50 | https://www.adafruit.com/product/2166 |
+| Miscellaneous | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries | 4288 | N/A | Power rails and common GND | Adafruit | $26.95 | https://www.adafruit.com/product/4288 |
+| Miscellaneous | USB Micro-B Breakout Board | Adafruit Industries | 1833 | N/A | Power rails and common GND | Adafruit | $1.95 | https://www.adafruit.com/product/1833 |
+| Miscellaneous | 5V 2A Switching Power Supply with USB-A Connector | Adafruit Industries | 1994 | N/A | Power rails and common GND | Adafruit | $7.95 | https://www.adafruit.com/product/1994 |
+| Miscellaneous | USB Type A Plug Breakout Cable with Female Jumpers | Adafruit Industries | 4448 | N/A | Power rails and common GND | Adafruit | $1.95 | https://www.adafruit.com/product/4448 |
+| **Total** | | | | | | | **$113.01** | |
 
+Link to BOM: https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing
 
 ### 8. Final Demo Goals
+
+We will demonstrate our design by following these general steps: 
+Power on EVE, and show the LCD initialization, LED status, and explain what the LCD is displaying 
+We will connect the AD3 signal generator, inject a known 60, 90, and/or 120 BPM  ECG waveform. Demonstrate timer-controlled ECG sampling and show the calculated heart rate and R-R interval, comparing them against known generator values.  
+Change the generator to a second known waveform or abnormal simulation to show that EVE tracks the changed signal and changes the measured features/values. 
+Demonstrate the pushdown buttons (temperature and ECG measurement) and show changes on the LCD 
+Show EVE transmitting ECG samples and measurements over UART in the computer UI. Demonstrate that the UI displays the heart rate, R-R interval, temperature, and device status, and demonstrate recording and replaying a simulated ECG test session. If implemented, present optional AI assisted explanation. 
+Present validation evidence for the system hardware and software requirements, including ECG sampling rate, BPM and R-R accuracy, UART data continuity, I2C communication, button operation, and appropriate supply/logic levels using recorded data, oscilloscope measurements, and logic analyzer captures.
 
 
 ### 9. Sprint Planning
 
-| Milestone  | Functionality Achieved | Distribution of Work |
-| ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+| Milestone | Goals | Completion Criteria |
+|---|---|---|
+| **Parts & Architecture Review** | Finalize BOM, power requirements, pin assignments, timer/ADC configuration, and major hardware connections. Get all needed components. | Major components are available and usable. Pin allocation, power plan, and overall system architecture are finalized. |
+| **Sprint 1 (Nov 13): Subsystem Bring-Up** | Implement timer-controlled ADC acquisition from the AD3 signal generator. Bring up the TMP119 and LCD over I²C, and implement the ECG/temperature pushbuttons and status LED. | ECG signals can be sampled successfully, and all components (temperature sensor, LCD, buttons, LED) function independently. |
+| **Sprint 2 (Nov 20): MVP, Processing & Integration** | Implement R-peak detection, heart-rate and R-R interval calculations, UART streaming, and a basic computer UI. Integrate the individual hardware and firmware subsystems. | EVE can acquire a simulated ECG waveform, calculate relevant measurements, display local information, and transmit data to the computer as an integrated system. |
+| **Final Integration** | Complete session recording/replay functionality, refine the UI, complete the enclosure, and implement AI-assisted explanation if time permits. | All major hardware and software features operate together reliably. |
+| **Final Validation & Demo Prep** | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end. |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
