@@ -118,13 +118,6 @@ Present validation evidence for the system hardware and software requirements, i
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
-Sources:
-[1] D. E. Newman-Toker et al., “Burden of serious harms from diagnostic error in the USA,” BMJ Quality & Safety, vol. 33, no. 2, pp. 109–120, 2024.
-[2] J. Pan and W. J. Tompkins, “A real-time QRS detection algorithm,” IEEE Transactions on Biomedical Engineering, vol. BME-32, no. 3, pp. 230–236, 1985.
-[3] Microchip Technology, ATmega328PB Data Sheet.
-[4] Analog Devices, AD8232 Single-Lead, Heart Rate Monitor Front End Data Sheet.
-[5] Texas Instruments, TMP119 High-Accuracy Digital Temperature Sensor Data Sheet.
-[6] ESE 5190 F26 Final Project Manual, University of Pennsylvania.
 Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
@@ -175,4 +168,9 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 
 ## References
-
+[1] D. E. Newman-Toker et al., “Burden of serious harms from diagnostic error in the USA,” BMJ Quality & Safety, vol. 33, no. 2, pp. 109–120, 2024.
+[2] J. Pan and W. J. Tompkins, “A real-time QRS detection algorithm,” IEEE Transactions on Biomedical Engineering, vol. BME-32, no. 3, pp. 230–236, 1985.
+[3] Microchip Technology, ATmega328PB Data Sheet.
+[4] Analog Devices, AD8232 Single-Lead, Heart Rate Monitor Front End Data Sheet.
+[5] Texas Instruments, TMP119 High-Accuracy Digital Temperature Sensor Data Sheet.
+[6] ESE 5190 F26 Final Project Manual, University of Pennsylvania.
