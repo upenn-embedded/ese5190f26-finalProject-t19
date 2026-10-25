@@ -6,9 +6,9 @@
 
 | Team Member Name | Email Address       |
 |------------------|---------------------|
-| [Name 1] Juan Ricardo        | [Email 1]           |
-| [Name 2]         | [Email 2]           |
-| [Name 3]         | [Email 3]           |
+| [Name 1] Juan Ricardo        | [Email 1]  juanvazg@engineering.upenn.edu |
+| [Name 2] Xicheng Wang        | [Email 2]  wangxc6@engineering.upenn.edu  |
+| [Name 3] Eric Yao            | [Email 3]  yaoe@engineering.upenn.edu     |
 
 **GitHub Repository URL:**
 
