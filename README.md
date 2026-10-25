@@ -119,9 +119,7 @@ Present validation evidence for the system hardware and software requirements, i
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
 
-<<<<<<< HEAD
-Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7 
-=======
+
 Distribution:
 
 | Member | Primary ownership |
@@ -131,7 +129,6 @@ Distribution:
 | **Eric** | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce. |
 
 Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
->>>>>>> 73d3756354999c7bf681b7d88d73174b6388f84c
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
