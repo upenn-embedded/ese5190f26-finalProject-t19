@@ -10,7 +10,7 @@
 | Xicheng Wang     | wangxc6@engineering.upenn.edu  |
 | Eric Yao         | yaoe@engineering.upenn.edu     |
 
-**GitHub Repository URL: https://github.com/upenn-embedded/ese5190f26-finalProject-t19**
+**GitHub Repository URL: [https://github.com/upenn-embedded/ese5190f26-finalProject-t19]()**
 
 **GitHub Pages Website URL:** [for final submission]*
 
