@@ -6,9 +6,9 @@
 
 | Team Member Name | Email Address       |
 |------------------|---------------------|
-| [Name 1] Juan Ricardo        | [Email 1]  juanvazg@engineering.upenn.edu |
-| [Name 2] Xicheng Wang        | [Email 2]  wangxc6@engineering.upenn.edu  |
-| [Name 3] Eric Yao            | [Email 3]  yaoe@engineering.upenn.edu     |
+| Juan Ricardo        | juanvazg@engineering.upenn.edu |
+| Xicheng Wang        | wangxc6@engineering.upenn.edu  |
+| Eric Yao            | yaoe@engineering.upenn.edu     |
 
 **GitHub Repository URL:**
 
@@ -57,7 +57,6 @@ ADC — analog-to-digital converter; ECG — electrocardiogram; BPM — beats pe
 | SRS-06 | The firmware shall continuously transmit ECG samples to the computer via UART at a rate of at least 250 samples/s, without sample loss during a 60-second test. | Capture UART data for 60 seconds, verify sample counts, data integrity, and continuity using sample sequence numbers. |
 | SRS-07 | The computer UI shall display key ECG measurements, including heart rate (BPM), R–R intervals, temperature, and device status, updating the displayed values within 2 seconds of receiving new data. | Transmit known test measurements through UART and verify that the UI correctly displays the received values and updates them within 2 seconds. |
 | SRS-08 | The computer application shall support recording, storing, retrieving, and replaying complete ECG test sessions, including measurement data and associated timestamps. | Record a simulated ECG test session, save and reload the data, and verify that the retrieved measurements and timestamps match the original records. |
-                                                                                |
 
 ### 6. Hardware Requirements Specification (HRS)
 
