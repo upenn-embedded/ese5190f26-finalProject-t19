@@ -1,8 +1,8 @@
 # Final Project
 
-**Team Number:**
+**Team Number: T19**
 
-**Team Name:**
+**Team Name: The Resistance**
 
 | Team Member Name | Email Address       |
 |------------------|---------------------|
@@ -10,7 +10,7 @@
 | Xicheng Wang        | wangxc6@engineering.upenn.edu  |
 | Eric Yao            | yaoe@engineering.upenn.edu     |
 
-**GitHub Repository URL:**
+**GitHub Repository URL: https://github.com/upenn-embedded/ese5190f26-finalProject-t19**
 
 **GitHub Pages Website URL:** [for final submission]*
 
@@ -22,7 +22,7 @@ We will develop a medical device that will interpret a patient’s condition by 
 ### 2. Motivation
 Have you ever been tired of looking at the same old doctor every time you get sick? Maybe you have a child who is scared of that same doctor. Introducing EVE, the medical assistant of the future! Introduction aside, the motivation from this project comes from the opportunity of fostering AI in a medical context, to provide patients with a more personalized diagnosis. This is where the idea of EVE comes from. Normally, a doctor has the responsibility of interpreting ECG readings to understand what is happening with a patient. However, people make mistakes. A study found out that approximately 371,000 medical errors result in deaths, and 424,000 lead to permanent disability yearly in the US (Newman-Toker et al., 2024). Utilizing AI as a second opinion tool for experts might help decrease the number of medical errors in the field and could save lives. Therefore, we decided to contribute into the AI-assisted diagnosis field by introducing EVE. Thus, the goal of our device is to measure distances and appearances of waves in ECG monitors as well as temperature to make an attempt to give a diagnosis that could be used as a second opinion by a medical expert.
 
-2.1 Some Biological Background:
+##2.1 Some Biological Background:
 
 ECG signals are measurements of the total extracellular change in voltage during a heart contraction. The components of the ECG can be seen below. The P wave represents atrial depolarization (contraction) while the QRS Complex represents ventricular depolarization (contraction). The T wave represents ventricular repolarization (relaxation). A periodic rhythm of these waves in the shown order represent normal heart behavior. Often, however, heart diseases might disturb the periodic rhythm of the heart, making the ECG monitor produce a different wave/period pattern (arrhythmia). Our device will measure the interval between waves and period to try to predict whether the patient shows healthy heart behavior. If the patient does not have correct behavior, our device will try to predict what disease the patient might have.
 
@@ -117,6 +117,15 @@ Present validation evidence for the system hardware and software requirements, i
 | **Final Validation & Demo Prep** | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end. |
 
 Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
+
+Sources:
+[1] D. E. Newman-Toker et al., “Burden of serious harms from diagnostic error in the USA,” BMJ Quality & Safety, vol. 33, no. 2, pp. 109–120, 2024.
+[2] J. Pan and W. J. Tompkins, “A real-time QRS detection algorithm,” IEEE Transactions on Biomedical Engineering, vol. BME-32, no. 3, pp. 230–236, 1985.
+[3] Microchip Technology, ATmega328PB Data Sheet.
+[4] Analog Devices, AD8232 Single-Lead, Heart Rate Monitor Front End Data Sheet.
+[5] Texas Instruments, TMP119 High-Accuracy Digital Temperature Sensor Data Sheet.
+[6] ESE 5190 F26 Final Project Manual, University of Pennsylvania.
+Proposal presentation slides: https://claude.ai/artifact/9FuFjarVxfe8MjjV2WrkQ7
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
