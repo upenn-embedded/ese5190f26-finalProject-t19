@@ -116,6 +116,8 @@ Present validation evidence for the system hardware and software requirements, i
 | **Final Integration** | Complete session recording/replay functionality, refine the UI, complete the enclosure, and implement AI-assisted explanation if time permits. | All major hardware and software features operate together reliably. |
 | **Final Validation & Demo Prep** | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end. |
 
+Note that we would like to include electrode usage on our device, but for time and safety constrains we might only use the AD3 waveform generator for this project with the permission of the professor.
+
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
 ## Sprint Review #1
