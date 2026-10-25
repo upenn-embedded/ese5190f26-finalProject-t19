@@ -80,20 +80,20 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 ### 7. Bill of Materials (BOM)
 
-| Part Role         | Part Description                                             | Manufacturer         | Part Number (MPN)               | Interface to MCU | MCU Pins Assigned          | Distributor |              Cost | URL                                                                          |
-| ----------------- | ------------------------------------------------------------ | -------------------- | ------------------------------- | ---------------- | -------------------------- | ----------- | ----------------: | ---------------------------------------------------------------------------- |
-| Miscellaneous     | LED Illuminated Pushbutton – 30mm Square                    | Adafruit Industries  | 491                             | GPIO             | PD2 / PCINT18              | Adafruit    |             $3.95 | https://www.adafruit.com/product/491                                         |
-| Sensor (Input)    | Adafruit TMP119                                              | Adafruit Industries  | 6482                            | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |            $14.95 | https://www.adafruit.com/product/6482                                        |
-| Actuator (Output) | Standard LCD 20×4 + extras – white on blue                 | Adafruit Industries  | 198                             | Via backpack     | N/A                        | Adafruit    |            $17.95 | https://www.adafruit.com/product/198                                         |
-| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic        | Adafruit Industries  | 292                             | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |             $9.95 | https://www.adafruit.com/product/292                                         |
-| Sensor (Input)    | SparkFun Single Lead Heart Rate Monitor                      | SparkFun Electronics | SEN-12650                       | ADC              | PC0 / ADC0                 | SparkFun    |            $24.41 | https://www.sparkfun.com/sparkfun-single-lead-heart-rate-monitor-ad8232.html |
-| Actuator (Output) | Piezo Buzzer – PS1240                                       | Adafruit Industries  | 160 (PS1240)                    | PWM              | PD6 / OC0A                 | Adafruit    |             $1.50 | https://www.adafruit.com/product/160                                         |
-| Miscellaneous     | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92       | STMicroelectronics   | L4931-3.3 TO-92 (exact MPN TBD) | N/A              | Power rails and common GND | Adafruit    |             $1.50 | https://www.adafruit.com/product/2166                                        |
-| Miscellaneous     | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries  | 4288                            | N/A              | Power rails and common GND | Adafruit    |            $26.95 | https://www.adafruit.com/product/4288                                        |
-| Miscellaneous     | USB Micro-B Breakout Board                                   | Adafruit Industries  | 1833                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 | https://www.adafruit.com/product/1833                                        |
-| Miscellaneous     | 5V 2A Switching Power Supply with USB-A Connector            | Adafruit Industries  | 1994                            | N/A              | Power rails and common GND | Adafruit    |             $7.95 | https://www.adafruit.com/product/1994                                        |
-| Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers           | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 | https://www.adafruit.com/product/4448                                        |
-| **Total**   |                                                              |                      |                                 |                  |                            |             | **$113.01** |                                                                              |
+| Part Role | Part Description | Manufacturer | Part Number (MPN) | Interface to MCU | MCU Pins Assigned | Distributor | Cost |
+|---|---|---|---|---|---|---|---:|
+| Miscellaneous | LED Illuminated Pushbutton – 30mm Square | Adafruit Industries | 491 | GPIO | PD2 / PCINT18 | Adafruit | $3.95 |
+| Sensor (Input) | Adafruit TMP119 | Adafruit Industries | 6482 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $14.95 |
+| Actuator (Output) | Standard LCD 20×4 + extras – white on blue | Adafruit Industries | 198 | Via backpack | N/A | Adafruit | $17.95 |
+| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic | Adafruit Industries | 292 | I2C | PC4 / SDA0, PC5 / SCL0 | Adafruit | $9.95 |
+| Sensor (Input) | SparkFun Single Lead Heart Rate Monitor | SparkFun Electronics | SEN-12650 | ADC | PC0 / ADC0 | SparkFun | $24.41 |
+| Actuator (Output) | Piezo Buzzer – PS1240 | Adafruit Industries | 160 (PS1240) | PWM | PD6 / OC0A | Adafruit | $1.50 |
+| Miscellaneous | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92 | STMicroelectronics | L4931-3.3 TO-92 (exact MPN TBD) | N/A | Power rails and common GND | Adafruit | $1.50 |
+| Miscellaneous | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries | 4288 | N/A | Power rails and common GND | Adafruit | $26.95 |
+| Miscellaneous | USB Micro-B Breakout Board | Adafruit Industries | 1833 | N/A | Power rails and common GND | Adafruit | $1.95 |
+| Miscellaneous | 5V 2A Switching Power Supply with USB-A Connector | Adafruit Industries | 1994 | N/A | Power rails and common GND | Adafruit | $7.95 |
+| Miscellaneous | USB Type A Plug Breakout Cable with Female Jumpers | Adafruit Industries | 4448 | N/A | Power rails and common GND | Adafruit | $1.95 |
+| **Total** | | | | | | | **$113.01** |                                                                           |
 
 Link to BOM: https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing
 
