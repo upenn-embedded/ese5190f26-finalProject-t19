@@ -211,7 +211,13 @@ As shown in the image, the simulated ECG waveform has a maximum voltage of appro
 
 Xicheng (Richard):
 
-Although we encountered many difficulties throughout the week, most of them were resolved through continuous debugging and consulting technical documentation. Therefore, I will focus on what I consider the most significant challenge of this week: determining the appropriate data format for UART communication between the ATmega328PB and the web application.
+Although I encountered many difficulties throughout the week, most of them were resolved through continuous debugging and consulting technical documentation. Therefore, I will focus on what I consider the most significant challenge of this week: determining the appropriate data format for UART communication between the ATmega328PB and the web application.
+
+First, the 328PB has to send the ECG samples it collects to the web application so the page can draw the waveform and compute heart rate in real time. However, UART only delivers an unbounded stream of bytes. The receiver cannot tell where one group of data starts or ends, each 10-bit ADC reading needs two bytes, and the occasional lost or corrupted byte has to be detectable. I therefore designed a binary frame format.
+
+Timer1 triggers the ADC at 250 Hz, and every 10 samples are packed into one frame. The payload holds the global index of the first sample (4 bytes), the sample count (1 byte), and the 10 readings (2 bytes each, little-endian). A 1-byte frame type and a 1-byte sequence number go in front, and a CRC-16/CCITT-FALSE checksum of everything is appended. The result is then COBS-encoded to remove every 0x00 byte, and a single 0x00 is added as the end-of-frame delimiter before the frame is sent at 38400 baud.
+
+The browser reverses these steps. It splits the stream at 0x00, decodes COBS, verifies the CRC and discards any frame that fails, and uses the sample indices to detect missing data, so the link resynchronizes automatically after a corrupted frame. Each frame carries a fixed overhead of 11 bytes beyond the samples, so the whole stream needs only about 775 B/s, roughly 20% of the line capacity. Sending one sample per frame would take about 85%, which is why samples are batched in groups of 10.
 
 Eric:
 
@@ -221,11 +227,29 @@ Design process went smoothly. More redesigning will be required as we begin work
 
 #### Current Progress
 
+Our project has made initial progress in ECG signal acquisition, data communication, software development, and enclosure design. We have successfully generated simulated ECG waveforms within the ADC's acceptable voltage range and implemented timer-controlled ADC sampling at a target rate of 250 samples per second. We have also established UART communication between the ATmega328PB and the computer.
+
+On the software side, we have developed an initial full-stack web application using React, Spring Boot, and H2. The application provides a foundation for ECG waveform visualization, data analysis, and future session management. In addition, we have completed the first version of the enclosure design using Onshape.
+
+Overall, we have established the initial foundation of the system, although several important functions still require implementation and validation.
+
 #### Integration Status
+
+We have achieved preliminary integration between the ATmega328PB and the computer through UART communication. The web application has also been developed to support ECG data visualization and processing.
+
+However, the complete system has not yet been fully integrated. The temperature sensor, LCD, control buttons, and other hardware components still need to be connected and tested. Further integration will also be required to ensure reliable communication between the embedded system, backend, frontend, and database.
 
 #### Hardware Status
 
+Since some of the required components had not yet arrived, we used an AD3 waveform generator and oscilloscope to simulate and evaluate ECG signals. The ATmega328PB is currently capable of sampling analog signals and transmitting data through UART.
+
+The first version of the enclosure has also been designed, but physical fabrication and assembly have not yet been completed. Once the remaining components arrive, we will proceed with hardware integration and testing.
+
 #### Remaining Issues
+
+Several tasks remain before we can achieve a fully functional MVP. First, we need to verify the ADC sampling rate and UART data integrity more thoroughly, especially under continuous operation. We also need to complete the integration of the temperature sensor, LCD, and control buttons.
+
+On the software side, further development is required for reliable ECG signal processing, heart rate calculation, R–R interval measurement, and data recording and replay. Finally, we need to integrate and test all subsystems together to ensure that the complete system operates reliably.
 
 ### 3. Next week's plan
 
