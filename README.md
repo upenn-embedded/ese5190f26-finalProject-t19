@@ -141,22 +141,67 @@ Distribution:
 
 #### Completed Tasks
 
-This week, we completed SRS-01 and HRS-01. Specifically, since the required components had not yet arrived, we used a waveform generator to generate a simulated cardiac waveform. By continuously adjusting the frequency, peak-to-peak amplitude, and offset of the simulated ECG waveform and observing the corresponding measurements on the oscilloscope, we identified suitable ECG waveform parameters for reliable measurement (1 V peak-to-peak amplitude and 1.5 V offset). These results provide a useful reference for filtering and amplification after we receive the actual ECG sensor. In addition, by configuring the ADC-related registers, we achieved an analog signal sampling rate of at least 250 samples per second.
+Xicheng (Richard):
 
-Besides these achievements, we also partially completed other SRS and HRS requirements. First, we partially completed SRS-07. We developed a full-stack web application, including a frontend, backend, and database. The frontend uses Vite and React, the backend is built with Spring Boot, and the database currently uses H2 (which will later be migrated to PostgreSQL). This web application is designed to display and analyze data transmitted from the ATmega328PB to the computer via UART. We also plan to deploy the application on AWS or Google Cloud Run in the later stages of the project. Second, we partially completed SRS-06. We have successfully transmitted ADC sampling data to the computer via UART at the required rate, although data integrity still needs to be quantitatively verified.
+This week, I completed SRS-01 and HRS-01. Specifically, since the required components had not yet arrived, I used a waveform generator to generate a simulated cardiac waveform. By continuously adjusting the frequency, peak-to-peak amplitude, and offset of the simulated ECG waveform and observing the corresponding measurements on the oscilloscope, I identified suitable ECG waveform parameters for reliable measurement (1 V peak-to-peak amplitude and 1.5 V offset). These results provide a useful reference for filtering and amplification after I receive the actual ECG sensor. In addition, by configuring the ADC-related registers, I achieved an analog signal sampling rate of at least 250 samples per second.
+
+Besides these achievements, I also partially completed other SRS and HRS requirements. First, I partially completed SRS-07. I developed a full-stack web application, including a frontend, backend, and database. The frontend uses Vite and React, the backend is built with Spring Boot, and the database currently uses H2 (which will later be migrated to PostgreSQL). This web application is designed to display and analyze data transmitted from the ATmega328PB to the computer via UART. I also plan to deploy the application on AWS or Google Cloud Run in the later stages of the project. Second, I partially completed SRS-06. I have successfully transmitted ADC sampling data to the computer via UART at the required rate, although data integrity still needs to be quantitatively verified.
+
 
 #### Proof of Work
 
+Xicheng (Richard):
+
+Below, I will demonstrate the frontend and backend programs, database, and prototype of the web application that I developed.
+
+First, here is the backend program:
+
+![BE](image/README/Backend.png)
+
+Next, here is the frontend program:
+
+![FE](image/README/Frontend.png)
+
+Then, here is the database console:
+
+![DB](image/README/Database.png)
+
+Finally, here is the fully functional full-stack web application:
+
+![WebAPP](<image/README/Web Application V1.png>)
+
+Next, I will present my results in simulated ECG signal generation and transmission rate measurement. Detailed analysis and validation will be provided in the following sections.
+
+![SEG](<image/README/Simulated ECG Generation.jpeg>)
+
+![SR](<image/README/Sampling rate.jpeg>)
+
 #### SRS Validation
 
-For SRS-01: The oscilloscope image below clearly shows that the ECG waveform has been appropriately scaled to a measurable voltage range.
+Xicheng (Richard):
+
+For SRS-01: The oscilloscope image below shows that the ATmega328PB performs UART transmissions at a rate of 250 times per second (corresponding to a square-wave frequency of 125 Hz).
+
+![SR](<image/README/Sampling rate.jpeg>)
+
+Why does a frequency of 125 Hz on the oscilloscope indicate a transmission rate of 250 times per second? First, the oscilloscope is connected to the PB5 pin of the ATmega328PB. In our firmware, PB5 toggles its logic level every time the ATmega328PB transmits data to the web application via UART. Therefore, each complete cycle of the square wave corresponds to two UART transmissions, meaning that the UART transmission rate is twice the measured square-wave frequency. Consequently, when the oscilloscope displays a frequency of 125 Hz on PB5, it indicates that the ATmega328PB is transmitting data via UART at a rate of 250 transmissions per second.
 
 #### HRS Validation
 
-For HRS-01: The oscilloscope image below clearly shows that the ATmega328PB reports data to the computer via UART 250 times per second (corresponding to a square-wave frequency of 125 Hz).
+Xicheng (Richard):
+
+For HRS-01: The oscilloscope image below clearly shows that the ECG waveform has been appropriately scaled to a measurable voltage range.
+
+![SEG](<image/README/Simulated ECG Generation.jpeg>)
+
+As shown in the image, the simulated ECG waveform has a maximum voltage of approximately 2.23 V and a minimum voltage of approximately 1.21 V. This voltage range allows the ATmega328PB to receive the ECG signal properly. In addition, with a peak-to-peak amplitude of approximately 1 V, the waveform provides a suitable basis for accurately measuring ECG signal features in future development.
 
 #### Challenges and Findings
-The first challenge was 
+
+Xicheng (Richard):
+
+Although we encountered many difficulties throughout the week, most of them were resolved through continuous debugging and consulting technical documentation. Therefore, I will focus on what I consider the most significant challenge of this week: determining the appropriate data format for UART communication between the ATmega328PB and the web application.
+
 
 ### 2. Current state of project
 
