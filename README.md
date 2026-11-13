@@ -241,7 +241,7 @@ However, the complete system has not yet been fully integrated. The temperature 
 
 #### Hardware Status
 
-Since some of the required components had not yet arrived, we used an AD3 waveform generator and oscilloscope to simulate and evaluate ECG signals. The ATmega328PB is currently capable of sampling analog signals and transmitting data through UART.
+Since some of the required components had not yet arrived, we used a waveform generator and oscilloscope to simulate and evaluate ECG signals. The ATmega328PB is currently capable of sampling analog signals and transmitting data through UART.
 
 The first version of the enclosure has also been designed, but physical fabrication and assembly have not yet been completed. Once the remaining components arrive, we will proceed with hardware integration and testing.
 
