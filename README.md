@@ -253,11 +253,11 @@ On the software side, further development is required for reliable ECG signal pr
 
 ### 3. Next week's plan
 
-| Task | Assigned Member | Estimated Time | Definition of Done |
-| ---- | --------------- | -------------- | ------------------ |
-|      |                 |                |                    |
-|      |                 |                |                    |
-|      |                 |                |                    |
+| Task                                                                                                                                                                                                                                                                                                                                                                                                             | Assigned Member | Estimated Time | Definition of Done                                                                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| Next week, I will focus on signal conditioning to ensure that the ECG signal from the BIOPAC is compatible with the ATmega328PB ADC. I will investigate amplification, attenuation, and DC level shifting to adjust the signal's amplitude and voltage range (0–5 V). I will also verify the BIOPAC output characteristics and electrical isolation requirements before connecting it to the microcontroller. | Ricardo         | 16 Hours       | The ATmega should receive a clean ECG wave signal that is compatible with its ADC voltage range. |
+|                                                                                                                                                                                                                                                                                                                                                                                                                  | Eric            | 10 Hours       |                                                                                                  |
+|                                                                                                                                                                                                                                                                                                                                                                                                                  | Richard         |                |                                                                                                  |
 
 ## Sprint Review #2
 
