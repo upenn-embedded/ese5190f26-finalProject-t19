@@ -138,19 +138,25 @@ Distribution:
 
 ### 1. Last week's progress
 
-#### Completed Tasks
-本周，我们完成了SRS01和HRS01。具体来说，首先，在器件没有到达的情况下，我们利用波形发生器产生了Cardiac波形。通过不断调整模拟心电图波形的频率、峰峰值和偏移以及观察示波器对于此波形的测量结果，我们找到了可被合理测量的心电图波形参数（峰峰值1V，偏移1.5V）。这为我们在后续收到真实的心电图传感器之后进行滤波和放大提供了数据参考。此外，我们通过配置ADC相关寄存器，实现了每秒钟至少进行250次模拟信号采样。
 
-除了这些，我们也完成了其他HRS和SRS的一部分内容。第一，我们完成了部分SRS07。我们制作了全栈的web应用，这包括前端后端以及数据库。前端采用Vite框架和React框架，后端采用spring boot技术框架，数据库采用H2（会在后期改为PostGres SQL）。该web应用被用作展示Atmega328PB向电脑通过UART传输的数据并进行分析，且会在项目后期部署在AWS或者Google Run上。第二，我们完成了部分SRS06。已经可以通过UART将ADC产生的数据以满足要求的速率发送给电脑端（数据完整性仍待定量验证）。
+#### Completed Tasks
+
+This week, we completed SRS-01 and HRS-01. Specifically, since the required components had not yet arrived, we used a waveform generator to generate a simulated cardiac waveform. By continuously adjusting the frequency, peak-to-peak amplitude, and offset of the simulated ECG waveform and observing the corresponding measurements on the oscilloscope, we identified suitable ECG waveform parameters for reliable measurement (1 V peak-to-peak amplitude and 1.5 V offset). These results provide a useful reference for filtering and amplification after we receive the actual ECG sensor. In addition, by configuring the ADC-related registers, we achieved an analog signal sampling rate of at least 250 samples per second.
+
+Besides these achievements, we also partially completed other SRS and HRS requirements. First, we partially completed SRS-07. We developed a full-stack web application, including a frontend, backend, and database. The frontend uses Vite and React, the backend is built with Spring Boot, and the database currently uses H2 (which will later be migrated to PostgreSQL). This web application is designed to display and analyze data transmitted from the ATmega328PB to the computer via UART. We also plan to deploy the application on AWS or Google Cloud Run in the later stages of the project. Second, we partially completed SRS-06. We have successfully transmitted ADC sampling data to the computer via UART at the required rate, although data integrity still needs to be quantitatively verified.
 
 #### Proof of Work
 
 #### SRS Validation
 
+For SRS-01: The oscilloscope image below clearly shows that the ECG waveform has been appropriately scaled to a measurable voltage range.
+
 #### HRS Validation
 
-#### Challenges and Findings
+For HRS-01: The oscilloscope image below clearly shows that the ATmega328PB reports data to the computer via UART 250 times per second (corresponding to a square-wave frequency of 125 Hz).
 
+#### Challenges and Findings
+The first challenge was 
 
 ### 2. Current state of project
 
