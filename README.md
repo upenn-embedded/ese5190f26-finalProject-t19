@@ -132,12 +132,9 @@ Distribution:
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
-
-
 ## Sprint Review #1
 
 ### 1. Last week's progress
-
 
 #### Completed Tasks
 
@@ -147,10 +144,15 @@ This week, I completed SRS-01 and HRS-01. Specifically, since the required compo
 
 Besides these achievements, I also partially completed other SRS and HRS requirements. First, I partially completed SRS-07. I developed a full-stack web application, including a frontend, backend, and database. The frontend uses Vite and React, the backend is built with Spring Boot, and the database currently uses H2 (which will later be migrated to PostgreSQL). This web application is designed to display and analyze data transmitted from the ATmega328PB to the computer via UART. I also plan to deploy the application on AWS or Google Cloud Run in the later stages of the project. Second, I partially completed SRS-06. I have successfully transmitted ADC sampling data to the computer via UART at the required rate, although data integrity still needs to be quantitatively verified.
 
-Eric: 
+Eric:
 
-This week, I designed a press-fit enclosure for EVE, which uses interlocking tabs and slots to assemble panels without screws or adhesives. The enclosure is designed to be laser-cut from MDF wood, with cutouts for the LCD and control buttons. I used parametric modeling so that dimensions, panel sizes, and cutout locations can be easily adjusted as the project's hardware requirements evolve. The enclosrue was designed using autodesk onshape. 
+This week, I designed a press-fit enclosure for EVE, which uses interlocking tabs and slots to assemble panels without screws or adhesives. The enclosure is designed to be laser-cut from MDF wood, with cutouts for the LCD and control buttons. I used parametric modeling so that dimensions, panel sizes, and cutout locations can be easily adjusted as the project's hardware requirements evolve. The enclosrue was designed using autodesk onshape.
 
+Ricardo:
+
+In terms of hardware, not much progress has been made as the parts had not yet arrived. However, it was attempted to generate reading of the ECG in BIOPAC sensors in the BE labs.
+
+Interrupts were implemented to switch between modes for the project. A brief demo of the device and the modes was simulated with LED animations. Code was attached to the github.
 
 #### Proof of Work
 
@@ -180,11 +182,10 @@ Next, I will present my results in simulated ECG signal generation and transmiss
 
 ![SR](<image/README/Sampling rate.jpeg>)
 
-Eric: 
+Eric:
 
 Here is the engineering drawing for the enclosure design.
 ![alt text](image/enclosure_v1.png)
-
 
 #### SRS Validation
 
@@ -212,10 +213,9 @@ Xicheng (Richard):
 
 Although we encountered many difficulties throughout the week, most of them were resolved through continuous debugging and consulting technical documentation. Therefore, I will focus on what I consider the most significant challenge of this week: determining the appropriate data format for UART communication between the ATmega328PB and the web application.
 
-Eric: 
+Eric:
 
-Design process went smoothly. More redesigning will be required as we begin working with physical components, and designing our circuitry layout with the ordered parts. 
-
+Design process went smoothly. More redesigning will be required as we begin working with physical components, and designing our circuitry layout with the ordered parts.
 
 ### 2. Current state of project
 
@@ -227,17 +227,13 @@ Design process went smoothly. More redesigning will be required as we begin work
 
 #### Remaining Issues
 
-
 ### 3. Next week's plan
 
 | Task | Assigned Member | Estimated Time | Definition of Done |
-|------|-----------------|----------------|--------------------|
+| ---- | --------------- | -------------- | ------------------ |
 |      |                 |                |                    |
 |      |                 |                |                    |
 |      |                 |                |                    |
-
-
-
 
 ## Sprint Review #2
 
