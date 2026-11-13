@@ -132,13 +132,47 @@ Distribution:
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
+
+
 ## Sprint Review #1
 
-### Last week's progress
+### 1. Last week's progress
 
-### Current state of project
+#### Completed Tasks
+本周，我们完成了SRS01和HRS01。具体来说，首先，在器件没有到达的情况下，我们利用波形发生器产生了Cardiac波形。通过不断调整模拟心电图波形的频率、峰峰值和偏移以及观察示波器对于此波形的测量结果，我们找到了可被合理测量的心电图波形参数（峰峰值1V，偏移1.5V）。这为我们在后续收到真实的心电图传感器之后进行滤波和放大提供了数据参考。此外，我们通过配置ADC相关寄存器，实现了每秒钟至少进行250次模拟信号采样。
 
-### Next week's plan
+除了这些，我们也完成了其他HRS和SRS的一部分内容。第一，我们完成了部分SRS07。我们制作了全栈的web应用，这包括前端后端以及数据库。前端采用Vite框架和React框架，后端采用spring boot技术框架，数据库采用H2（会在后期改为PostGres SQL）。该web应用被用作展示Atmega328PB向电脑通过UART传输的数据并进行分析，且会在项目后期部署在AWS或者Google Run上。第二，我们完成了部分SRS06。已经可以通过UART将ADC产生的数据以满足要求的速率发送给电脑端（数据完整性仍待定量验证）。
+
+#### Proof of Work
+
+#### SRS Validation
+
+#### HRS Validation
+
+#### Challenges and Findings
+
+
+### 2. Current state of project
+
+#### Current Progress
+
+#### Integration Status
+
+#### Hardware Status
+
+#### Remaining Issues
+
+
+### 3. Next week's plan
+
+| Task | Assigned Member | Estimated Time | Definition of Done |
+|------|-----------------|----------------|--------------------|
+|      |                 |                |                    |
+|      |                 |                |                    |
+|      |                 |                |                    |
+
+
+
 
 ## Sprint Review #2
 
