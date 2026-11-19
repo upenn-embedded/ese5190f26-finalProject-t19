@@ -267,6 +267,11 @@ On the software side, further development is required for reliable ECG signal pr
 
 ### Last week's progress
 
+Eric: Tweaked the box CAD design to allow for push fitting with current components (used exact LCD dimensions). Adjusted/added exact dimensions of USB and sensor holes. Had to adjust design due to removal of buttons. Added buzzer sound slits. Currently implementing kerf etching to allow for more curved design. 
+
+![alt text](image/enclosure_v2.png)
+
+
 ### Current state of project
 
 ### Next week's plan
