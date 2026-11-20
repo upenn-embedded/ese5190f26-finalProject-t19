@@ -75,9 +75,9 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 | HRS-02 | The system shall integrate an Adafruit TMP119 digital temperature sensor connected to the MCU I2C bus.                             | Read sensor ID / temperature register and capture successful I2C transactions.                                                                              |
 | HRS-03 | The system shall include a 20 x 4 character LCD driven by an I2C/SPI backpack configured for I2C operation.                        | Verify four-line display output and I2C transactions while the temperature sensor is connected.                                                             |
 | HRS-04 | The system shall convert ECG signal into a format readable for the microcontroller.                                                | An AD3 oscilloscope will be used to make sure the processed ECG signal has a proper DC level shifting as well as a proper gain for reliable ADC conversion. |
-| HRS-05 | The system shall include a visually observable status LED driven by an MCU GPIO output.                                            | Toggle PB1 and inspect LED behavior; measure LED current and verify safe drive levels.                                                                      |
 | HRS-06 | The hardware shall support an MCU-to-computer UART connection for sending measurement data.                                        | Perform a serial-loop or host-receive test and confirm data arrives without framing errors.                                                                 |
 | HRS-07 | All connected devices shall receive supply and logic levels compatible with their respective board specifications.                 | Measure powered rails and I2C-high levels; compare against exact component datasheets before full integration.                                              |
+|        |                                                                                                                                    |                                                                                                                                                             |
 
 ### 7. Bill of Materials (BOM)
 
@@ -383,7 +383,11 @@ By selecting any of the saved recordings, users can access the corresponding rec
 
 **Ricardo:**
 
+HRS-04
+
 The AD3’s Oscilloscope was used to verify that the circuit correctly amplified and shifted the ECG wave. Two channels were used. The first one showed the original signal, centered at zero and with a maximum amplitude of around 10 mV. The second channel showed the signal once it crossed the circuit. A maximum amplitude of 1 volt was seen and the signal was centered around 2.5V.
+
+![1795214759694](image/README/1795214759694.png)
 
 
 #### Challenges and Findings
@@ -430,11 +434,11 @@ The full-stack web application has not yet been deployed to a cloud platform suc
 
 ### 3. Next week's plan
 
-| Task                                                                                                                                                                                                                                                                                  | Assigned Member | Estimated Time | Definition of Done                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | ---------------------------------------------------------------------------------- |
-| Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo. | Ricardo         | 8 Hours        | The BIOPAC software should be able to run on my computer during the demonstration. |
-|                                                                                                                                                                                                                                                                                       | Eric            |                |                                                                                    |
-|                                                                                                                                                                                                                                                                                       | Richard         |                |                                                                                    |
+| Task                                                                                                                                                                                                                                                                                                                                            | Assigned Member | Estimated Time | Definition of Done                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
+| Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo. I will also help Eric validate most of our HRS next week. | Ricardo         | 8 Hours        | The BIOPAC software should be able to run on my computer during the demonstration.                    |
+| Eric will be in charge of validating must HRS now that most of device is completed. He will also work on the encolsure of the device.                                                                                                                                                                                                           | Eric            | 8 Hours        | The final enclosure of the device will successfully contain all components of device (excluding EVE). |
+|                                                                                                                                                                                                                                                                                                                                                 | Richard         |                |                                                                                                       |
 
 ## MVP Demo
 
