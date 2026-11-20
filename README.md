@@ -263,18 +263,74 @@ On the software side, further development is required for reliable ECG signal pr
 | Next week, I will focus on implementing and validating UART data transmission in MPLABX. After receiving the ADC samples from the signal aquisition system, I will write embedded C code to organize and transmit data according to the agreed frame format and transmit it through the UART. I will initially test transmission using simulated ADC values before integrating Ricardo's actual recordings. I will also coordinate with Richard to ensure the transmitted data can be corectly received and interpreted by the computer application. | Eric            | 10 Hours       | ADC samples are successfully formatted and transmitted from the ATmega328PB to the computer via UART. Transmission is tested using simulated ADC values, and the received data is verified for accuracy and correct formatting.                                                                                                        |
 | Richard will program the LCD display using SPI communication with the ATmega. This will involve configuring the SPI registers, transmitting commands and data to the LCD, and developing functions to display the patient's heart rate in beats per minute (BPM). Additionally, Richard will implement a display interface that indicates whether the ECG suggests a normal heart rhythm or a possible arrhythmia, specifying its type when detectable.                                                                                              | Richard         | 10 Hours       | The LCD successfully communicates with the ATmega328PB through SPI and continuously displays the patient's heart rate in BPM and the detected heart rhythm classification. The display correctly updates when new ECG data is received and distinguishes between normal rhythm, possible arrhythmias, and signals that cannot be read. |
 
+
 ## Sprint Review #2
 
-### Last week's progress
+### 1. Last week's progress
 
-Eric: Tweaked the box CAD design to allow for push fitting with current components (used exact LCD dimensions). Adjusted/added exact dimensions of USB and sensor holes. Had to adjust design due to removal of buttons. Added buzzer sound slits. Currently implementing kerf etching to allow for more curved design. 
+#### Completed Tasks
+
+Xicheng (Richard):
+
+Eric:
+Tweaked the box CAD design to allow for push fitting with current components (used exact LCD dimensions). Adjusted/added exact dimensions of USB and sensor holes. Had to adjust design due to removal of buttons. Added buzzer sound slits. Currently implementing kerf etching to allow for more curved design. 
 
 ![alt text](image/enclosure_v2.png)
 
+Ricardo:
 
-### Current state of project
+#### Proof of Work
 
-### Next week's plan
+Xicheng (Richard):
+
+Eric:
+
+Ricardo:
+
+#### SRS Validation
+
+Xicheng (Richard):
+
+Eric:
+
+Ricardo:
+
+#### HRS Validation
+
+Xicheng (Richard):
+
+Eric:
+
+Ricardo:
+
+#### Challenges and Findings
+
+Xicheng (Richard):
+
+Eric:
+
+Ricardo:
+
+### 2. Current state of project
+
+#### Current Progress
+
+#### Integration Status
+
+#### Hardware Status
+
+#### Remaining Issues
+
+### 3. Next week's plan
+
+| Task | Assigned Member | Estimated Time | Definition of Done |
+| --- | --- | --- | --- |
+| | Ricardo | | |
+| | Eric | | |
+| | Richard | | |
+
+
+
 
 ## MVP Demo
 
