@@ -294,7 +294,11 @@ The detailed validation procedures for SRS-02 through SRS-06 are provided in the
 
 Tweaked the box CAD design to allow for push fitting with current components (used exact LCD dimensions). Adjusted/added exact dimensions of USB and sensor holes. Had to adjust design due to removal of buttons. Added buzzer sound slits. Currently implementing kerf etching to allow for more curved design.
 
-![alt text](image/enclosure_v2.png)
+Currently redesigning enclosure to allow for allow for a living hinge where; front panel is flat rigid panel, containing display and opening slits for buzzer; left and right sides are rigid MDF profiles defining the enclosure shape; bottom is rigid panel supporting microcontroller and all other components; rear contains living hinge through kerfing allowing compliance with MDF wood. 
+
+Reference image: 
+
+![alt text](image/reference.png)
 
 **Ricardo:**
 
@@ -311,6 +315,18 @@ The following images show our full-stack web application and LCD display:
 ![LCD](image/README/LCD.jpeg)
 
 **Eric:**
+
+Enclosure redesign: 
+![alt text](image/enclosure_v2.png)
+
+
+enclosure v3 planning: 
+
+![alt text](image/dxf_file.png)
+
+![alt text](<image/sprint2etch (1).png>)
+
+![alt text](image/ex.design.png)
 
 **Ricardo:**
 
@@ -400,7 +416,7 @@ Building on frame components from ESE 5070, such as the CRC, the final frame str
 
 So that the receiver can find frame boundaries at any moment, each frame is COBS-encoded, which removes every 0x00 from its body, and a single 0x00 then marks the end of the frame. If the port is opened mid-frame or a frame is corrupted, only that one frame is lost. In addition, every sample carries an index that counts up from power-on, with each index corresponding to 4 ms. This index is the system’s only time base, and it lets the host count lost samples exactly. The firmware, the web app and the protocol document are checked against the same set of test vectors, which guarantees that both ends agree byte for byte.
 
-**Eric:**
+**Eric:** Found many issues with the design using ONSHAPE, has trouble working with the curved design. Shouldn't be a problem with actually implementing, since the curved wood starts out as a flat slab, and is able to curve due to the laser cutting design, but will just help with initial visualization/computer design validation. 
 
 **Ricardo:Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo.**
 
