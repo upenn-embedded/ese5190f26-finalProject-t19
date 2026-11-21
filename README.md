@@ -55,10 +55,10 @@ ADC — analog-to-digital converter; ECG — electrocardiogram; BPM — beats pe
 | ID     | Requirement                                                                                                                                                                                                               | Validation                                                                                                                                           |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | SRS-01 | The firmware shall sample the ECG analog input at a rate of at least 250 samples/s using timer-controlled ADC sampling.                                                                                                   | Apply a known test waveform, measure sampling intervals using a debug GPIO and oscilloscope, and verify the recorded sample count.                   |
-| SRS-02 | For stable periodic simulated ECG inputs at 60, 90, and 120 BPM, the firmware shall estimate heart rate with an error of no more than ±5 BPM within 10 seconds of waveform stabilization.                                | Run the three AD3 presets, compare calculated BPM values with the known generator settings and record measurement errors.                            |
+| SRS-02 | For stable periodic simulated ECG inputs at 60, 90, and 120 BPM, the firmware shall estimate heart rate with an error of no more than ±5 BPM within 10 seconds of waveform stabilization.                                 | Run the three AD3 presets, compare calculated BPM values with the known generator settings and record measurement errors.                            |
 | SRS-03 | The firmware shall acquire temperature measurements from the TMP119 sensor via I2C and update temperature readings and ECG status on the LCD at least once every 5 seconds while the corresponding functions are enabled. | Monitor I2C transactions and LCD updates, verify displayed readings and update intervals using known sensor values and timestamps.                   |
 | SRS-04 | The firmware shall continuously transmit ECG samples to the computer via UART at a rate of at least 250 samples/s, without sample loss during a 60-second test.                                                           | Capture UART data for 60 seconds, verify sample counts, data integrity, and continuity using sample sequence numbers.                                |
-| SRS-05 | The computer UI shall display key ECG measurements, including heart rate (BPM), R–R intervals, temperature, and device status, updating the displayed values within 2 seconds of receiving new data.                     | Transmit known test measurements through UART and verify that the UI correctly displays the received values and updates them within 2 seconds.       |
+| SRS-05 | The computer UI shall display key ECG measurements, including heart rate (BPM), R–R intervals, temperature, and device status, updating the displayed values within 2 seconds of receiving new data.                      | Transmit known test measurements through UART and verify that the UI correctly displays the received values and updates them within 2 seconds.       |
 | SRS-06 | The computer application shall support recording, storing, retrieving, and replaying complete ECG test sessions, including measurement data and associated timestamps.                                                    | Record a simulated ECG test session, save and reload the data, and verify that the retrieved measurements and timestamps match the original records. |
 
 ### 6. Hardware Requirements Specification (HRS)
@@ -81,20 +81,20 @@ MCU — microcontroller; GPIO — general-purpose input/output; HRS — hardware
 
 ### 7. Bill of Materials (BOM)
 
-| Part Role         | Part Description                                             | Manufacturer         | Part Number (MPN)               | Interface to MCU | MCU Pins Assigned          | Distributor |              Cost |
-| ----------------- | ------------------------------------------------------------ | -------------------- | ------------------------------- | ---------------- | -------------------------- | ----------- | ----------------: |
-| Miscellaneous     | LED Illuminated Pushbutton – 30mm Square                    | Adafruit Industries  | 491                             | GPIO             | PD2 / PCINT18              | Adafruit    |             $3.95 |
-| Sensor (Input)    | Adafruit TMP119                                              | Adafruit Industries  | 6482                            | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |            $14.95 |
-| Actuator (Output) | Standard LCD 20×4 + extras – white on blue                 | Adafruit Industries  | 198                             | Via backpack     | N/A                        | Adafruit    |            $17.95 |
-| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic        | Adafruit Industries  | 292                             | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |             $9.95 |
-| Sensor (Input)    | SparkFun Single Lead Heart Rate Monitor                      | SparkFun Electronics | SEN-12650                       | ADC              | PC0 / ADC0                 | SparkFun    |            $24.41 |
-| Actuator (Output) | Piezo Buzzer – PS1240                                       | Adafruit Industries  | 160 (PS1240)                    | PWM              | PD6 / OC0A                 | Adafruit    |             $1.50 |
-| Miscellaneous     | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92       | STMicroelectronics   | L4931-3.3 TO-92 (exact MPN TBD) | N/A              | Power rails and common GND | Adafruit    |             $1.50 |
-| Miscellaneous     | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries  | 4288                            | N/A              | Power rails and common GND | Adafruit    |            $26.95 |
-| Miscellaneous     | USB Micro-B Breakout Board                                   | Adafruit Industries  | 1833                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 |
-| Miscellaneous     | 5V 2A Switching Power Supply with USB-A Connector            | Adafruit Industries  | 1994                            | N/A              | Power rails and common GND | Adafruit    |             $7.95 |
-| Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers           | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |             $1.95 |
-| **Total**   |                                                              |                      |                                 |                  |                            |             | **$113.01** |
+| Part Role         | Part Description                                           | Manufacturer         | Part Number (MPN)               | Interface to MCU | MCU Pins Assigned          | Distributor |        Cost |
+| ----------------- | ---------------------------------------------------------- | -------------------- | ------------------------------- | ---------------- | -------------------------- | ----------- | ----------: |
+| Miscellaneous     | LED Illuminated Pushbutton – 30mm Square                   | Adafruit Industries  | 491                             | GPIO             | PD2 / PCINT18              | Adafruit    |       $3.95 |
+| Sensor (Input)    | Adafruit TMP119                                            | Adafruit Industries  | 6482                            | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |      $14.95 |
+| Actuator (Output) | Standard LCD 20×4 + extras – white on blue                 | Adafruit Industries  | 198                             | Via backpack     | N/A                        | Adafruit    |      $17.95 |
+| Actuator (Output) | I2C / SPI Character LCD Backpack – STEMMA QT / Qwiic       | Adafruit Industries  | 292                             | I2C              | PC4 / SDA0, PC5 / SCL0     | Adafruit    |       $9.95 |
+| Sensor (Input)    | SparkFun Single Lead Heart Rate Monitor                    | SparkFun Electronics | SEN-12650                       | ADC              | PC0 / ADC0                 | SparkFun    |      $24.41 |
+| Actuator (Output) | Piezo Buzzer – PS1240                                      | Adafruit Industries  | 160 (PS1240)                    | PWM              | PD6 / OC0A                 | Adafruit    |       $1.50 |
+| Miscellaneous     | 3.3V 250mA Linear Voltage Regulator – L4931-3.3 TO-92      | STMicroelectronics   | L4931-3.3 TO-92 (exact MPN TBD) | N/A              | Power rails and common GND | Adafruit    |       $1.50 |
+| Miscellaneous     | USB Li-Ion Power Bank with 2 × 5V Outputs @ 2.1A – 5000mAh | Adafruit Industries  | 4288                            | N/A              | Power rails and common GND | Adafruit    |      $26.95 |
+| Miscellaneous     | USB Micro-B Breakout Board                                 | Adafruit Industries  | 1833                            | N/A              | Power rails and common GND | Adafruit    |       $1.95 |
+| Miscellaneous     | 5V 2A Switching Power Supply with USB-A Connector          | Adafruit Industries  | 1994                            | N/A              | Power rails and common GND | Adafruit    |       $7.95 |
+| Miscellaneous     | USB Type A Plug Breakout Cable with Female Jumpers         | Adafruit Industries  | 4448                            | N/A              | Power rails and common GND | Adafruit    |       $1.95 |
+| **Total**         |                                                            |                      |                                 |                  |                            |             | **$113.01** |
 
 Link to BOM: [https://docs.google.com/spreadsheets/d/1BbHm1Kun8nMexX4GmCkZQAzDGPrkK6J9y0EmwmMm7-M/edit?usp=sharing]()
 
@@ -110,10 +110,10 @@ Present validation evidence for the system hardware and software requirements, i
 
 ### 9. Sprint Planning
 
-| Milestone                                                  | Goals                                                                                                                                                                                  | Completion Criteria                                                                                                                                              |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Milestone                                            | Goals                                                                                                                                                                                  | Completion Criteria                                                                                                                                              |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Parts & Architecture Review**                      | Finalize BOM, power requirements, pin assignments, timer/ADC configuration, and major hardware connections. Get all needed components.                                                 | Major components are available and usable. Pin allocation, power plan, and overall system architecture are finalized.                                            |
-| **Sprint 1 (Nov 13): Subsystem Bring-Up**            | Implement timer-controlled ADC acquisition from the AD3 signal generator. Bring up the TMP119 and LCD over I²C, and implement the ECG/temperature pushbuttons and status LED.         | ECG signals can be sampled successfully, and all components (temperature sensor, LCD, buttons, LED) function independently.                                      |
+| **Sprint 1 (Nov 13): Subsystem Bring-Up**            | Implement timer-controlled ADC acquisition from the AD3 signal generator. Bring up the TMP119 and LCD over I²C, and implement the ECG/temperature pushbuttons and status LED.          | ECG signals can be sampled successfully, and all components (temperature sensor, LCD, buttons, LED) function independently.                                      |
 | **Sprint 2 (Nov 20): MVP, Processing & Integration** | Implement R-peak detection, heart-rate and R-R interval calculations, UART streaming, and a basic computer UI. Integrate the individual hardware and firmware subsystems.              | EVE can acquire a simulated ECG waveform, calculate relevant measurements, display local information, and transmit data to the computer as an integrated system. |
 | **Final Integration**                                | Complete session recording/replay functionality, refine the UI, complete the enclosure, and implement AI-assisted explanation if time permits.                                         | All major hardware and software features operate together reliably.                                                                                              |
 | **Final Validation & Demo Prep**                     | Validate remaining SRS and HRS requirements using known ECG inputs, oscilloscope/logic analyzer measurements, UART recordings, and repeated user-input tests. Practice the final demo. | Required validation evidence is collected, and the complete demo can be performed reliably from beginning to end.                                                |
@@ -122,9 +122,9 @@ Note that we would like to include electrode usage on our device, but for time a
 
 Distribution:
 
-| Member                 | Primary ownership                                                                                                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Juan Ricardo** | **Embedded design (lead):** firmware architecture and integration, Timer1/ADC sampling, ring buffer, filtering, R-peak detection, R–R/BPM, rhythm flags, buzzer alarm; circuit wiring and power rails; AD8232 bring-up (Phase 2).                                                                                  |
+| Member           | Primary ownership                                                                                                                                                                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Juan Ricardo** | **Embedded design (lead):** firmware architecture and integration, Timer1/ADC sampling, ring buffer, filtering, R-peak detection, R–R/BPM, rhythm flags, buzzer alarm; circuit wiring and power rails; AD8232 bring-up (Phase 2).                                                                             |
 | **Xicheng Wang** | **Software development and AI:** Spring Boot backend (serial reader, packet parsing, session storage and replay, OpenAI API integration) and React web UI (live waveform, measurements, plain-language explanations). **Embedded design (part):** USART driver and UART packet protocol on the firmware side. |
 | **Eric**         | **Enclosure modeling:** CAD model, laser cutting / 3D printing and final assembly. **Embedded design (part):** TWI (I2C) driver, TMP119 and LCD drivers, button interrupts and debounce.                                                                                                                      |
 
@@ -257,7 +257,7 @@ On the software side, further development is required for reliable ECG signal pr
 
 | Task                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Assigned Member | Estimated Time | Definition of Done                                                                                                                                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Next week, I will focus on signal conditioning to ensure that the ECG signal from the BIOPAC is compatible with the ATmega328PB ADC. I will investigate amplification, attenuation, and DC level shifting to adjust the signal's amplitude and voltage range (0–5 V). I will also verify the BIOPAC output characteristics and electrical isolation requirements before connecting it to the microcontroller.                                                                                                                                     | Ricardo         | 16 Hours       | The ATmega should receive a clean ECG wave signal that is compatible with its ADC voltage range.                                                                                                                                                                                                                                       |
+| Next week, I will focus on signal conditioning to ensure that the ECG signal from the BIOPAC is compatible with the ATmega328PB ADC. I will investigate amplification, attenuation, and DC level shifting to adjust the signal's amplitude and voltage range (0–5 V). I will also verify the BIOPAC output characteristics and electrical isolation requirements before connecting it to the microcontroller.                                                                                                                                        | Ricardo         | 16 Hours       | The ATmega should receive a clean ECG wave signal that is compatible with its ADC voltage range.                                                                                                                                                                                                                                       |
 | Next week, I will focus on implementing and validating UART data transmission in MPLABX. After receiving the ADC samples from the signal aquisition system, I will write embedded C code to organize and transmit data according to the agreed frame format and transmit it through the UART. I will initially test transmission using simulated ADC values before integrating Ricardo's actual recordings. I will also coordinate with Richard to ensure the transmitted data can be corectly received and interpreted by the computer application. | Eric            | 10 Hours       | ADC samples are successfully formatted and transmitted from the ATmega328PB to the computer via UART. Transmission is tested using simulated ADC values, and the received data is verified for accuracy and correct formatting.                                                                                                        |
 | Richard will program the LCD display using SPI communication with the ATmega. This will involve configuring the SPI registers, transmitting commands and data to the LCD, and developing functions to display the patient's heart rate in beats per minute (BPM). Additionally, Richard will implement a display interface that indicates whether the ECG suggests a normal heart rhythm or a possible arrhythmia, specifying its type when detectable.                                                                                              | Richard         | 10 Hours       | The LCD successfully communicates with the ATmega328PB through SPI and continuously displays the patient's heart rate in BPM and the detected heart rhythm classification. The display correctly updates when new ECG data is received and distinguishes between normal rhythm, possible arrhythmias, and signals that cannot be read. |
 
@@ -269,14 +269,13 @@ On the software side, further development is required for reliable ECG signal pr
 
 Ricardo:
 
-
-**During this week, I built the following signal conditioning circuit. The purpose of this circuit is to shift signal received from BIOPAC to 2.5V and amplify it with a gain of 101. R1 and R2 create a voltage reference of 2.5V. C2 stabilizes the reference voltage and OA1 acts as a buffer for the reference voltage. C1 and R3 act as a high pass filter and remove DC components of BIOPAC ECG signals. R3 then biases the ECG signal around 2.5V instead of 0V. OA2, R4 and R5 finally amplify the signal with a gain of 101.
+\*\*During this week, I built the following signal conditioning circuit. The purpose of this circuit is to shift signal received from BIOPAC to 2.5V and amplify it with a gain of 101. R1 and R2 create a voltage reference of 2.5V. C2 stabilizes the reference voltage and OA1 acts as a buffer for the reference voltage. C1 and R3 act as a high pass filter and remove DC components of BIOPAC ECG signals. R3 then biases the ECG signal around 2.5V instead of 0V. OA2, R4 and R5 finally amplify the signal with a gain of 101.
 
 Doing Circuit Analysis, the voltage of original signal (Vin) becomes:
 
 Vout = Vref + 101Vin
 
-**
+\*\*
 
 ![]()![]()![1795153997139](image/README/1795153997139.png)
 
@@ -294,9 +293,9 @@ The detailed validation procedures for SRS-02 through SRS-06 are provided in the
 
 Tweaked the box CAD design to allow for push fitting with current components (used exact LCD dimensions). Adjusted/added exact dimensions of USB and sensor holes. Had to adjust design due to removal of buttons. Added buzzer sound slits. Currently implementing kerf etching to allow for more curved design.
 
-Currently redesigning enclosure to allow for allow for a living hinge where; front panel is flat rigid panel, containing display and opening slits for buzzer; left and right sides are rigid MDF profiles defining the enclosure shape; bottom is rigid panel supporting microcontroller and all other components; rear contains living hinge through kerfing allowing compliance with MDF wood. 
+Currently redesigning enclosure to allow for allow for a living hinge where; front panel is flat rigid panel, containing display and opening slits for buzzer; left and right sides are rigid MDF profiles defining the enclosure shape; bottom is rigid panel supporting microcontroller and all other components; rear contains living hinge through kerfing allowing compliance with MDF wood.
 
-Reference image: 
+Reference image:
 
 ![alt text](image/reference.png)
 
@@ -316,11 +315,10 @@ The following images show our full-stack web application and LCD display:
 
 **Eric:**
 
-Enclosure redesign: 
+Enclosure redesign:
 ![alt text](image/enclosure_v2.png)
 
-
-enclosure v3 planning: 
+enclosure v3 planning:
 
 ![alt text](image/dxf_file.png)
 
@@ -330,10 +328,9 @@ enclosure v3 planning:
 
 **Ricardo:**
 
+\*\*Here you can see an image of the figure. The shifter/amplificator takes one minute to work as the capacitors need to charge.
 
-**Here you can see an image of the figure. The shifter/amplificator takes one minute to work as the capacitors need to charge.
-
-**
+\*\*
 
 ![1795154033926](image/README/1795154033926.png)
 
@@ -405,7 +402,6 @@ The AD3’s Oscilloscope was used to verify that the circuit correctly amplified
 
 ![1795214759694](image/README/1795214759694.png)
 
-
 #### Challenges and Findings
 
 **Xicheng (Richard):**
@@ -416,13 +412,13 @@ Building on frame components from ESE 5070, such as the CRC, the final frame str
 
 So that the receiver can find frame boundaries at any moment, each frame is COBS-encoded, which removes every 0x00 from its body, and a single 0x00 then marks the end of the frame. If the port is opened mid-frame or a frame is corrupted, only that one frame is lost. In addition, every sample carries an index that counts up from power-on, with each index corresponding to 4 ms. This index is the system’s only time base, and it lets the host count lost samples exactly. The firmware, the web app and the protocol document are checked against the same set of test vectors, which guarantees that both ends agree byte for byte.
 
-**Eric:** Found many issues with the design using ONSHAPE, has trouble working with the curved design. Shouldn't be a problem with actually implementing, since the curved wood starts out as a flat slab, and is able to curve due to the laser cutting design, but will just help with initial visualization/computer design validation. 
+**Eric:** Found many issues with the design using ONSHAPE, has trouble working with the curved design. Shouldn't be a problem with actually implementing, since the curved wood starts out as a flat slab, and is able to curve due to the laser cutting design, but will just help with initial visualization/computer design validation.
 
 **Ricardo:Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo.**
 
-**The only challenge I found is that I needed to replace R3 with a smaller resistance value, as for some reason some high values for R3 tended to decrease the reference value used for the shifting. I could not find the cause of this, so I just replaced R3 with the resistance value of 44k Ohms. To keep my frequency filtration low enough to not affect ECG signal components I increase the capacitance value of the filter capacitor to 220 uF.
+\*\*The only challenge I found is that I needed to replace R3 with a smaller resistance value, as for some reason some high values for R3 tended to decrease the reference value used for the shifting. I could not find the cause of this, so I just replaced R3 with the resistance value of 44k Ohms. To keep my frequency filtration low enough to not affect ECG signal components I increase the capacitance value of the filter capacitor to 220 uF.
 
-**
+\*\*
 
 ### 2. Current State of Project
 
@@ -450,11 +446,11 @@ The full-stack web application has not yet been deployed to a cloud platform suc
 
 ### 3. Next week's plan
 
-| Task                                                                                                                                                                                                                                                                                                                                            | Assigned Member | Estimated Time | Definition of Done                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo. I will also help Eric validate most of our HRS next week. | Ricardo         | 8 Hours        | The BIOPAC software should be able to run on my computer during the demonstration.                    |
-| Eric will be in charge of validating must HRS now that most of device is completed. He will also work on the encolsure of the device.                                                                                                                                                                                                           | Eric            | 8 Hours        | The final enclosure of the device will successfully contain all components of device (excluding EVE). |
-|                                                                                                                                                                                                                                                                                                                                                 | Richard         |                |                                                                                                       |
+| Task                                                                                                                                                                                                                                                                                                                                            | Assigned Member | Estimated Time | Definition of Done                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next week, I will try to find a way of obtaining BIOPAC lab software on my computer by the time of the demo such that we can use the insulator on demo day in Detkin. I will also work on fixing some of our standards for hardware. Finally, I will work on slides for the MVP demo. I will also help Eric validate most of our HRS next week. | Ricardo         | 8 Hours        | The BIOPAC software should be able to run on my computer during the demonstration.                                                            |
+| Eric will be in charge of validating must HRS now that most of device is completed. He will also work on the encolsure of the device.                                                                                                                                                                                                           | Eric            | 8 Hours        | The final enclosure of the device will successfully contain all components of device (excluding EVE).                                         |
+| 1. Implement user login functionality 2. Deploy the frontend, backend and database on AWS or Google Cloud Run                                                                                                                                                                                                                                   | Richard         | 8 Hours        | At least different users can log into different account and see their recorded sessions, an AWS/Google Cloud Run deployment is a future plan. |
 
 ## MVP Demo
 
