@@ -464,7 +464,7 @@ The full-stack web application has not yet been deployed to a cloud platform suc
 
 ### 3. Remaining Work
 
-### 4. MVP Demo Slides
+### 4. MVP Demo Slides Link
 
 ## Final Report
 
