@@ -454,31 +454,17 @@ The full-stack web application has not yet been deployed to a cloud platform suc
 
 ## MVP Demo
 
-### 1. System Design and Implementation
+### 1. Demonstration Summary
 
-#### System Block Diagram
-
-#### Hardware Implementation
-
-#### Firmware Implementation
-
-### 2. MVP Demonstration
-
-### 3. SRS and HRS Validation
+### 2. Validation Results
 
 #### SRS Validation
 
 #### HRS Validation
 
-### 4. Remaining Work and Risks
+### 3. Remaining Work
 
-#### Remaining Work
-
-#### Risks and Mitigation
-
-#### Questions for the Teaching Team
-
-### 5. MVP Demo Slides
+### 4. MVP Demo Slides
 
 ## Final Report
 
