@@ -454,6 +454,32 @@ The full-stack web application has not yet been deployed to a cloud platform suc
 
 ## MVP Demo
 
+### 1. System Design and Implementation
+
+#### System Block Diagram
+
+#### Hardware Implementation
+
+#### Firmware Implementation
+
+### 2. MVP Demonstration
+
+### 3. SRS and HRS Validation
+
+#### SRS Validation
+
+#### HRS Validation
+
+### 4. Remaining Work and Risks
+
+#### Remaining Work
+
+#### Risks and Mitigation
+
+#### Questions for the Teaching Team
+
+### 5. MVP Demo Slides
+
 ## Final Report
 
 Don't forget to make the GitHub pages public website!
