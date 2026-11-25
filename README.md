@@ -466,7 +466,7 @@ Ricardo: For our demo, everything went according to plan. Both the real time hea
 
 #### HRS Validation
 
-In terms of HRS validation, we still need to see whether we have completed HRS-4. However, all other standards have been validated either by Eric or Ricardo.
+Ricardo: In terms of HRS validation, we still need to see whether we have completed HRS-4. However, all other standards have been validated either by Eric or Ricardo.
 
 ### 3. Remaining Work
 
