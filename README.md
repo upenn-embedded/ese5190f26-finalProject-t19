@@ -460,23 +460,67 @@ Ricardo: For our demo, everything went according to plan. Both the real time hea
 
 ![1795648428906](image/README/1795648428906.png)
 
-Xicheng Wang: 在Ricardo向AM展示了他搭建的硬件放大&偏移电路之后，我向AM演示了系统在固件和软件层面的表现。具体来说，我演示了数据的两条通路。首先，数据的第一条通路是从温度传感器和心电传感器到硬件电路。我展示了可以显示用户实时心电图和体温的LCD，并演示了蜂鸣器能够在用户每一次心跳的时候短暂发声。之后，数据的第二条通路是从温度传感器和心电传感器到PC web应用前端。我展示了设计完善的web应用前端，包括合理的显示布局和液态玻璃主题。针对具体的网页端功能，我展示了录制30秒心电图&体温功能、录制回放功能、录制导出功能、录制AI自动分析&追问功能。现在web全栈程序已经接入了ChatGPT 6 luna，因此可以自由地和AI对话以分析用户的心电变异性和提供专业建议。正如一开始在proposal和presentation中保证的，在未来最终展示的时候，我们将会切换到更加智能的ChatGPT 6.2 Astra （目前就可以接入Astra，只是因为其过于昂贵的API价格，我们暂时用luna替代）。
+Xicheng Wang: After Ricardo demonstrated the hardware amplification and offset circuit he built to our AM, I demonstrated the system's performance at both the firmware and software levels. Specifically, I demonstrated two data paths in our system.
 
-展示完上述部分后，我向AM具体解释了我编写的firmware代码。我提到，我们的MPLAB比Lab 4的代码至少复杂4-5倍，比lab 3的代码至少复杂7-8倍。这是因为除了满足最低的firmware运行要求以外，我还考虑到了以下关键：shim layer设计、SRAM内存占用优化、避免竞态条件设计、通信链路数据帧结构设计。
+The first data path goes from the temperature sensor and ECG sensor to the hardware circuit. I demonstrated the LCD, which can display the user's real-time ECG waveform and body temperature, and showed that the buzzer produces a brief sound with each heartbeat.
 
-shim layer设计：正如Nick教授在课堂中提到的，我们不应该把所有代码和函数都堆积在main.c这一个文件内，而是应该针对不同的硬件和功能将函数分散在不同的库文件中并通过.h头文件进行关联。因此，该项目的不同功能和函数分散在十几个.c和.h文件夹中。如果后续有功能的更改或者硬件的增减，将会非常便捷。
+The second data path goes from the temperature sensor and ECG sensor to the PC web application frontend. I demonstrated our well-designed web application frontend, including its organized display layout and Liquid Glass theme. Regarding the specific web application features, I demonstrated 30-second ECG and temperature recording, recording playback, recording export, and AI-powered automatic analysis with follow-up questions.
 
-SRAM内存占用优化：一开始我并不理解Nick教授在课堂中讲授328PB上各种存储结构的意义，直到我设计了这样一个复杂项目之后我才明白了教授的用意：不合理的规划储存空间将会导致程序运行的不稳定！之前的Labs的程序都很简单，储存代码的Flash空间和储存静态变量+Stack+Heap的SRAM空间都没有利用多少，因此“肆意滥用SRAM空间”在当时似乎并不是什么问题。然而，EVE这个项目的firmware代码非常复杂，数十个全局静态变量分布在不同文件中，这占用了SRAM上相当大的.bss和.data空间。由于SRAM总共只有2KiB的空间，这使得main函数层层调用其他函数的时候，没有足够的空间给Stack使用，可能导致Stack Overflow。因此，通过删减不必要的全局静态变量和将静态变量的预留空间（比如数组的长度和单个数组元素的长度上限）减小，我最终使得SRAM的占用率保持73%左右，为Stack程序调用和未来的功能添加和优化预留了充足的空间。
+Our full-stack web application is now integrated with ChatGPT 6 Luna, allowing users to freely communicate with AI to analyze variability in their ECG signals and receive professional advice. As we promised in our original proposal and presentation, we plan to switch to the more intelligent ChatGPT 6.2 Astra for our final demonstration. We can already integrate Astra, but due to its expensive API pricing, we are temporarily using Luna instead.
 
-避免竞态条件设计：尽管 Nick 教授在课堂上讲的 RTOS 没有被应用在这个项目中，但我面对的问题和 RTOS 要解决的问题类似：需要一种方法来避免可能发生的竞态条件。在本项目中，竞态条件可能发生在两个地方：第一个地方是 ADC 通过中断服务程序（ADC_vect）向由 ring_val 和 ring_idx 两个数组组成的 64 格环形采样缓冲区写入数据，main 函数通过轮询不断从采样缓冲区读出数据；第二个地方是 main 函数通过 uart_write() 把整帧数据写入 256 字节的 UART 发送环形缓冲区，USART 的"数据寄存器空"中断再把这些字节逐个取出并写入 UDR0。两处都由生产者只移动 head、消费者只移动 tail。这些下标都是单字节的 volatile uint8_t，一条指令就能读写完，不会被中断打断。生产者总是先写数据再移动下标，所以消费者看到的数据一定已经写好。对于 4 字节的采样计数 next_index 这样的多字节共享变量，main 读取时会用 ATOMIC_BLOCK 临时关闭中断，避免读到不一致的值。
+After demonstrating these features, I explained the firmware code I had written to our AM in detail. I mentioned that our MPLAB firmware is at least 4–5 times more complex than the code in Lab 4 and at least 7–8 times more complex than the code in Lab 3. This is because, in addition to meeting the minimum firmware requirements, I also considered the following important aspects: Shim Layer Design, SRAM Memory Usage Optimization, Race Condition Prevention, and Communication Frame Structure Design.
 
-通信链路数据帧结构设计：
+**Shim Layer Design:** As Professor Nick mentioned in class, we should not put all our code and functions into a single `main.c` file. Instead, we should distribute functions across different source files according to their hardware components and functionality, and connect them through `.h` header files. Therefore, the different functions and components of this project are distributed across more than a dozen `.c` and `.h` files. This makes future changes to functionality, as well as the addition or replacement of hardware components, much more convenient.
+
+**SRAM Memory Usage Optimization:** At first, I did not understand why Professor Nick taught us about the various memory structures of the ATmega328PB. It was not until I designed such a complex project that I finally understood his intention: poor memory allocation can lead to unstable program execution!
+
+The programs in our previous Labs were relatively simple. Neither the Flash memory used to store program code nor the SRAM used to store static variables, the Stack, and the Heap was heavily utilized. Therefore, freely using SRAM without carefully considering its limitations did not seem to be a problem at the time.
+
+However, the firmware of the EVE project is much more complex. Dozens of global and static variables are distributed across different files, occupying a considerable amount of the `.bss` and `.data` sections in SRAM. Since the ATmega328PB has only 2 KiB of SRAM, this leaves less space for the Stack when the `main` function calls other functions through multiple levels, potentially causing a Stack Overflow.
+
+Therefore, by removing unnecessary global and static variables and reducing the reserved memory for static variables, such as the lengths of arrays and the maximum size of individual array elements, I eventually managed to keep SRAM usage at approximately 73%. This leaves sufficient space for Stack usage during function calls, as well as for future feature additions and optimizations.
+
+**Race Condition Prevention:** Although the RTOS concepts taught by Professor Nick were not directly applied in this project, I encountered problems similar to those that RTOS is designed to address: finding a way to prevent potential race conditions.
+
+In this project, race conditions may occur in two places.
+
+The first is when the ADC interrupt service routine (`ADC_vect`) writes data into a 64-entry circular sampling buffer consisting of two arrays, `ring_val` and `ring_idx`, while the `main` function continuously reads data from the buffer through polling.
+
+The second is when the `main` function uses `uart_write()` to write an entire data frame into a 256-byte UART transmission ring buffer, while the USART Data Register Empty interrupt retrieves these bytes one by one and writes them into `UDR0`.
+
+In both cases, only the producer moves `head`, while only the consumer moves `tail`. These indices are single-byte `volatile uint8_t` variables, meaning they can be read or written in a single instruction without being interrupted in the middle of the operation.
+
+The producer always writes the data before updating the index, ensuring that the data is already available when the consumer sees it.
+
+For multibyte shared variables such as the 4-byte sampling counter `next_index`, the `main` function uses `ATOMIC_BLOCK` to temporarily disable interrupts while reading the variable, preventing inconsistent values from being read.
+
+**Communication Frame Structure Design:** Inspired by Professor Nick's lectures on NRZ and NRZI, and by combining these concepts with the data frame design knowledge I learned in ESE 5070, I needed to design a communication frame format to handle possible data loss or corruption during communication between the ATmega328PB and the web frontend.
+
+Specifically, the board sends three types of frames unidirectionally to the web application using UART at 38400 baud, with an 8N1 configuration and little-endian byte order:
+
+- **SAMPLES (0x01):** Each frame contains the starting sample index and 10 ADC values. The board sends 25 such frames per second.
+- **BEAT (0x02):** A frame is sent whenever a heartbeat is confirmed. It contains the R-peak index, R-R interval, heart rate, and rhythm flags.
+- **STATUS (0x04):** A frame is sent once at startup and then once every second. It contains the protocol version, firmware version, and temperature.
+
+The body of each frame consists of a frame type, sequence number, payload, and CRC-16/CCITT-FALSE checksum.
+
+The CRC covers the first three components. After receiving a frame, the web application recalculates the checksum. If the calculated checksum does not match the received checksum, the entire frame is discarded, allowing corrupted data to be detected.
+
+The frame body is then encoded using COBS, which removes all `0x00` bytes from the encoded data. A single `0x00` is appended at the end as the frame delimiter.
+
+As a result, `0x00` appears on the communication line only at the end of a frame. Regardless of which byte the web application starts receiving from, or how many bytes are lost in the middle, it can use the next `0x00` to realign with the frame boundary.
+
+This is similar in principle to how NRZI uses encoding to give signals a recognizable structure.
+
+To detect the loss of entire frames, all frame types share an 8-bit sequence number, `seq`, which increases by one for each transmitted frame. The web application calculates the difference between consecutive sequence numbers modulo 256 to determine whether any frames were lost and how many are missing.
+
+In addition, each SAMPLES frame contains a 32-bit sample index. The web application uses these indices to place every sample at the correct position on the time axis. If samples are lost, clear gaps will remain in the waveform instead of causing subsequent samples to be shifted to incorrect positions.
 
 ### 2. Validation Results
 
 #### SRS Validation
 
-Xicheng Wang: 我在第二次Sprint Meeting之前就已经完成了所有的SRS验证和HRS01的验证。因此，想要了解相关的具体细节请访问文档前面的对应部分。
+Xicheng Wang: I had already completed the validation of all SRS requirements and HRS-01 before the second Sprint Meeting. Therefore, please refer to the corresponding earlier sections of this README for the specific validation details.
 
 #### HRS Validation
 
@@ -485,7 +529,22 @@ Ricardo: In terms of HRS validation, we still need to see whether we have comple
 ### 3. Remaining Work
 
 Ricardo: My tasks for the final demo include downloading and testing the biopac software as well as reducing the size of our signal conditioning system.
-Xicheng Wang: 软件和固件层面已经趋于完善。因此，未来的工作重点主要集中在两个部分：完善代码的注释，使得读者更易于理解项目的架构。此外，可选的未来计划是实现用户登录功能之后将web前后端部署在AWS或者Google cloud run上（具体选择哪个取决于两个平台的价格和部署便利性）。用户可以在任何时候任何地点通过任何连接网络的设备登录他们的账号查看他们的历史心电数据。如果项目能够实现量产，一个美好的愿景是：私人医生和病人共用同一套账户密码。病人通过我们的系统测量并录制一定时间的自己心电信号数据。之后，病人通过内置的AI对自己的心电信号进行分析和获得一些初步的建议。此外，病人告诉私人医生自己已经完成心电信号的采集。私人医生可以远程登录这个账号查看病人的心电历史数据，之后给出专业分析。这个项目大大降低了用户心电信号的采集成本，使得病人和医生之间的信息交流更加直接便捷。
+
+Xicheng Wang: The software and firmware components of the project are now approaching completion. Therefore, my future work will mainly focus on two areas.
+
+First, I plan to improve the code comments so that readers can more easily understand the architecture of the project.
+
+In addition, an optional future plan is to implement user login functionality and then deploy the web frontend and backend to AWS or Google Cloud Run. The choice between these two platforms will depend on their pricing and ease of deployment.
+
+Users would then be able to log into their accounts at any time and from anywhere, using any internet-connected device, to view their historical ECG data.
+
+If this project can eventually be mass-produced, one exciting vision is for a personal physician and their patient to share the same account credentials.
+
+The patient would use our system to measure and record their ECG signals for a certain period of time. Afterward, the patient could use the built-in AI to analyze their ECG signals and receive some preliminary suggestions.
+
+The patient would then inform their personal physician that the ECG data collection had been completed. The physician could remotely log into the account to review the patient's historical ECG data and provide a professional analysis.
+
+This project could greatly reduce the cost of collecting ECG signals and make communication between patients and physicians more direct and convenient.
 
 ### 4. MVP Demo Slides Link
 
