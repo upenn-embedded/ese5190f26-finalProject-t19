@@ -460,6 +460,10 @@ Ricardo: For our demo, everything went according to plan. Both the real time hea
 
 ![1795648428906](image/README/1795648428906.png)
 
+Eric: Showed the completed HRS, and physical laser cutting of the enclosure. Outward facing components like the LCD display fit snug into the enclosure.
+
+![alt text](image/mvpdemoenclosure.png)
+
 Xicheng Wang: After Ricardo demonstrated the hardware amplification and offset circuit he built to our AM, I demonstrated the system's performance at both the firmware and software levels. Specifically, I demonstrated two data paths in our system.
 
 The first data path goes from the temperature sensor and ECG sensor to the hardware circuit. I demonstrated the LCD, which can display the user's real-time ECG waveform and body temperature, and showed that the buzzer produces a brief sound with each heartbeat.
@@ -526,9 +530,35 @@ Xicheng Wang: I had already completed the validation of all SRS requirements and
 
 Ricardo: In terms of HRS validation, we still need to see whether we have completed HRS-4. However, all other standards have been validated either by Eric or Xicheng (Richard).
 
+Eric: 
+
+HRS 02 (I2C communication of the temperature sensor) was validated through the use of an oscilloscope, capturing the I2C communication of the sensor with our microcontroller. Image shown below: 
+
+![alt text](image/HRS07_img5.jpg)
+
+HRS 06 (all components operate at expected levels) was completed. The components analyzed included: microcontroller supply, LCD, TMP119 temperature sensor, and TMP119 I2C logic proper logic levels, and buzzer operation. 
+
+Microcontroller supply at proper voltage levels (proper levels around 5V):
+![alt text](image/HRS07_img1.jpg)
+
+LCD Vin at proper levels (proper levels around 5V):
+![alt text](image/HRS07_img2.jpg)
+
+TMP119 temperature sensor voltage levels (proper levels around 5V):
+![alt text](image/HRS07_img3.jpg)
+
+TMP119 temperature sensor I2C logic levels readable by microcontroller (above 3.5V):
+![alt text](image/HRS07_img4.jpg)![alt text](image/HRS07_img5.jpg)![alt text](image/HRS07_img6.jpg)![alt text](image/HRS07_img7.jpg)
+
+
+Buzzer triggering has proper period/frequency according to our design (expected 400 us period length, 2.5kHz frequency, and 50ms trigger per heart beat):
+![alt text](image/HRS04.jpg)![alt text](image/HRS04_img2.jpg)
+
 ### 3. Remaining Work
 
 Ricardo: My tasks for the final demo include downloading and testing the biopac software as well as reducing the size of our signal conditioning system.
+
+Eric: I have to validate the remaining hardware requirement (HRS03), and finalize/improve the enclosure to fit the entire circuitry. I plan to have a multi-compartment enclosure for our design. 
 
 Xicheng Wang: The software and firmware components of the project are now approaching completion. Therefore, my future work will mainly focus on two areas.
 
