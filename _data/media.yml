@@ -1,0 +1,31 @@
+demo:
+  enabled: false
+  youtube_id: ""
+  poster: "/assets/media/demo-poster.jpg"
+
+hero:
+  path: "/assets/media/hero.jpg"
+  caption: "EVE Final Product"
+
+architecture:
+  path: "/image/README/1795648428906.png"
+  caption: "EVE System Block Diagram"
+
+gallery:
+  - path: "/assets/media/product-front.jpg"
+    caption: "Front View"
+
+  - path: "/assets/media/product-side.jpg"
+    caption: "Side View"
+
+  - path: "/assets/media/product-back.jpg"
+    caption: "Rear View"
+
+  - path: "/assets/media/product-interior.jpg"
+    caption: "Internal Electronics"
+
+  - path: "/assets/media/product-display.jpg"
+    caption: "Device Display"
+
+  - path: "/assets/media/web-app.jpg"
+    caption: "Web Application"

@@ -1,0 +1,43 @@
+title: EVE
+description: ECG Visualization and Evaluation
+
+url: "https://upenn-embedded.github.io"
+baseurl: "/ese5190f26-finalProject-t19"
+
+theme: jekyll-theme-cayman
+show_downloads: false
+
+markdown: kramdown
+
+team:
+  number: T19
+  name: The Resistance
+  university: University of Pennsylvania
+  course: ESE 5190 - Smart Devices
+  semester: Fall 2026
+
+  members:
+    - Juan Ricardo
+    - Xicheng Wang
+    - Eric Yao
+
+repository: upenn-embedded/ese5190f26-finalProject-t19
+
+exclude:
+  - Final_V1.X/
+  - Final_V2_Simple.X/
+  - ecg_main.c
+  - lib/
+  - README.pdf
+  - EVE_Proposal_Slides.pdf
+  - "EVE_Slides_offline (1).html"
+  - HardScope_AI_Proposal_EN_v0.3.0.docx
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .vscode/
+  - .git/
+  - .gitignore
+  - .clang-format
+  - .DS_Store

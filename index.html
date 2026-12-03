@@ -1,0 +1,285 @@
+---
+layout: default
+title: Home
+---
+
+<!-- =========================
+     01. Project Header
+     ========================= -->
+
+<section class="hero" id="home">
+  <div class="hero-information">
+    <p class="eyebrow">{{ site.team.university }}</p>
+
+    <h1>{{ site.title }}</h1>
+
+    <h2>{{ site.description }}</h2>
+
+    <p class="hero-course">{{ site.team.course }} | {{ site.team.semester }}</p>
+
+    <p class="hero-team">Team {{ site.team.number }} — {{ site.team.name }}</p>
+
+    <div class="team-members">
+      {% for member in site.team.members %}
+
+      <span class="team-member"> {{ member }} </span>
+
+      {% endfor %}
+    </div>
+
+    <div class="hero-actions">
+      <a class="button-primary" href="#demo"> Watch Demo </a>
+
+      <a
+        class="button-secondary"
+        href="https://github.com/{{ site.repository }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub Repository
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    {% include media-image.html path=site.data.media.hero.path
+    caption=site.data.media.hero.caption %}
+  </div>
+</section>
+
+<!-- =========================
+     02. Project Overview
+     ========================= -->
+
+<section class="content-section" id="overview">
+  <p class="section-number">01 / OVERVIEW</p>
+
+  <h2>Project Overview</h2>
+
+  <p>
+    EVE is an embedded system designed for real-time electrocardiogram (ECG)
+    acquisition, visualization, and vital-sign evaluation.
+  </p>
+
+  <p>
+    The system integrates embedded hardware, firmware, and a full-stack web
+    application to acquire, process, display, record, and analyze ECG and
+    temperature data.
+  </p>
+
+  <p>
+    EVE is an educational engineering prototype and is not intended for clinical
+    diagnosis.
+  </p>
+</section>
+
+<!-- =========================
+     03. Product Demonstration
+     ========================= -->
+
+<section class="content-section" id="demo">
+  <p class="section-number">02 / DEMONSTRATION</p>
+
+  <h2>Final Product Demonstration</h2>
+
+  {% include video.html %}
+</section>
+
+<!-- =========================
+     04. System Architecture
+     ========================= -->
+
+<section class="content-section" id="architecture">
+  <p class="section-number">03 / ARCHITECTURE</p>
+
+  <h2>System Architecture</h2>
+
+  {% include media-image.html path=site.data.media.architecture.path
+  caption=site.data.media.architecture.caption %}
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>Hardware</h3>
+
+      <p>
+        ECG acquisition, analog signal conditioning, temperature sensing,
+        display, and audio feedback.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Firmware</h3>
+
+      <p>
+        Register-level C firmware, timer-controlled ADC sampling, serial
+        communication, and data processing.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Web Application</h3>
+
+      <p>
+        Real-time ECG visualization, vital-sign display, session recording,
+        storage, and replay.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================
+     05. System Features
+     ========================= -->
+
+<section class="content-section" id="features">
+  <p class="section-number">04 / FEATURES</p>
+
+  <h2>System Features</h2>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <strong class="feature-value">250 Hz</strong>
+      <h3>ECG Sampling</h3>
+      <p>Timer-controlled ADC acquisition.</p>
+    </article>
+
+    <article class="feature-card">
+      <strong class="feature-value">10-bit</strong>
+      <h3>ADC Resolution</h3>
+      <p>Analog ECG signal digitization.</p>
+    </article>
+
+    <article class="feature-card">
+      <strong class="feature-value">CRC-16</strong>
+      <h3>Data Integrity</h3>
+      <p>Binary UART frame validation.</p>
+    </article>
+
+    <article class="feature-card">
+      <strong class="feature-value">BPM + °C</strong>
+      <h3>Vital Signs</h3>
+      <p>Heart rate and temperature monitoring.</p>
+    </article>
+
+    <article class="feature-card">
+      <strong class="feature-value">Real-time</strong>
+      <h3>Local Display</h3>
+      <p>On-device waveform and measurement visualization.</p>
+    </article>
+
+    <article class="feature-card">
+      <strong class="feature-value">Replay</strong>
+      <h3>Session Management</h3>
+      <p>ECG recording, storage, and replay.</p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================
+     06. Product Gallery
+     ========================= -->
+
+<section class="content-section" id="gallery">
+  <p class="section-number">05 / GALLERY</p>
+
+  <h2>Final Product Gallery</h2>
+
+  {% include gallery.html %}
+</section>
+
+<!-- =========================
+     07 & 08. Validation
+     ========================= -->
+
+<section class="content-section" id="validation">
+  <p class="section-number">06 / VALIDATION</p>
+
+  <h2>Requirements Validation</h2>
+
+  <div class="validation-grid">
+    <article class="feature-card" id="srs-validation">
+      <h3>Software Requirements (SRS)</h3>
+
+      <p>
+        Test methods, measured results, and validation evidence for software
+        requirements.
+      </p>
+
+      <p class="pending-note">Final validation report in preparation.</p>
+
+      <a href="{{ '/documentation.html' | relative_url }}#final-report">
+        View Final Report
+      </a>
+    </article>
+
+    <article class="feature-card" id="hrs-validation">
+      <h3>Hardware Requirements (HRS)</h3>
+
+      <p>
+        Test methods, measured results, and validation evidence for hardware
+        requirements.
+      </p>
+
+      <p class="pending-note">Final validation report in preparation.</p>
+
+      <a href="{{ '/documentation.html' | relative_url }}#final-report">
+        View Final Report
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- =========================
+     09. Conclusion
+     ========================= -->
+
+<section class="content-section" id="conclusion">
+  <p class="section-number">07 / REFLECTION</p>
+
+  <h2>Conclusion</h2>
+
+  <p class="pending-note">Final project reflection coming soon.</p>
+
+  <a href="{{ '/documentation.html' | relative_url }}#final-report">
+    Read the Final Report
+  </a>
+</section>
+
+<!-- =========================
+     10. Project Documentation
+     ========================= -->
+
+<section class="content-section" id="documentation">
+  <p class="section-number">08 / DOCUMENTATION</p>
+
+  <h2>Full Project Documentation</h2>
+
+  <p>
+    Explore our complete project development process, technical implementation,
+    validation evidence, and final report.
+  </p>
+
+  <div class="documentation-list">
+    <a href="{{ '/documentation.html' | relative_url }}#final-project-proposal">
+      Project Proposal
+    </a>
+
+    <a href="{{ '/documentation.html' | relative_url }}#sprint-review-1">
+      Sprint Review #1
+    </a>
+
+    <a href="{{ '/documentation.html' | relative_url }}#sprint-review-2">
+      Sprint Review #2
+    </a>
+
+    <a href="{{ '/documentation.html' | relative_url }}#mvp-demo"> MVP Demo </a>
+
+    <a href="{{ '/documentation.html' | relative_url }}#final-report">
+      Final Report
+    </a>
+
+    <a href="{{ '/documentation.html' | relative_url }}#references">
+      References
+    </a>
+  </div>
+</section>

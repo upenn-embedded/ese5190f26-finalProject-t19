@@ -1,0 +1,28 @@
+---
+layout: default
+title: Project Documentation
+---
+
+<section class="content-section">
+
+    <p class="section-number">
+        PROJECT DOCUMENTATION
+    </p>
+
+    <h1>Full Project Documentation</h1>
+
+    <p>
+        Proposal, sprint reviews, MVP demonstration,
+        validation, and final report.
+    </p>
+
+    <hr>
+
+    <article class="readme-content">
+
+{% capture readme_content %}{% include_relative README.md %}{% endcapture %}
+{{ readme_content | markdownify }}
+
+    </article>
+
+</section>

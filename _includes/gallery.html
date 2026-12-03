@@ -1,0 +1,12 @@
+
+<div class="product-gallery">
+
+    {% for photo in site.data.media.gallery %}
+
+        {% include media-image.html
+            path=photo.path
+            caption=photo.caption %}
+
+    {% endfor %}
+
+</div>
