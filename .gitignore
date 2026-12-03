@@ -20,3 +20,11 @@
 
 #User Specific Files
 *.atsuo
+
+# Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/

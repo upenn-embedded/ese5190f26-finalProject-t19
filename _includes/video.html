@@ -1,0 +1,43 @@
+
+{% assign demo = site.data.media.demo %}
+{% assign poster = site.static_files
+   | where: "path", demo.poster
+   | first %}
+
+<div class="video-container">
+
+    {% if demo.enabled and demo.youtube_id != empty %}
+
+        <iframe
+            src="https://www.youtube.com/embed/{{ demo.youtube_id | escape }}"
+            title="EVE Final Product Demonstration"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+
+    {% else %}
+
+        <div class="video-placeholder">
+
+            {% if poster %}
+                <img
+                    src="{{ demo.poster | relative_url }}"
+                    alt="Demonstration video poster">
+            {% endif %}
+
+            <div class="video-placeholder-content">
+
+                <span class="play-symbol">&#9654;</span>
+
+                <h3>Final Product Demonstration</h3>
+
+                <p>Coming Soon</p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>

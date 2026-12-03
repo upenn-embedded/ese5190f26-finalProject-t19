@@ -1,0 +1,35 @@
+
+{% assign media_file = site.static_files
+   | where: "path", include.path
+   | first %}
+
+<figure class="media-figure">
+
+    {% if media_file %}
+
+        <img
+            src="{{ include.path | relative_url }}"
+            alt="{{ include.caption | escape }}"
+            loading="lazy">
+
+    {% else %}
+
+        <div class="media-placeholder">
+
+            <span class="placeholder-label">
+                IMAGE PLACEHOLDER
+            </span>
+
+            <strong>{{ include.caption }}</strong>
+
+            <small>Image coming soon</small>
+
+        </div>
+
+    {% endif %}
+
+    <figcaption>
+        {{ include.caption }}
+    </figcaption>
+
+</figure>
