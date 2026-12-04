@@ -582,8 +582,12 @@ Ricardo: [docs.google.com/presentation/d/1JztSrjU2VYdUDX84IOOnGWXNUX4F1TLYemVdiS
 
 ## Final Report
 
-Don't forget to make the GitHub pages public website!
-If you’ve never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide): [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
+
+## Visit Our Project Website!
+
+### **[Click here to explore the EVE Project Website](https://upenn-embedded.github.io/ese5190f26-finalProject-t19/)**
+
+Here is the link: https://upenn-embedded.github.io/ese5190f26-finalProject-t19/
 
 ### 1. Video
 
