@@ -1,43 +1,62 @@
+{% assign demo = site.data.media.demo %} {% assign poster = site.static_files |
+where: "path", demo.poster | first %}
 
-{% assign demo = site.data.media.demo %}
-{% assign poster = site.static_files
-   | where: "path", demo.poster
-   | first %}
+<div class="video-container" id="eve-video">
+  {% if demo.enabled and demo.youtube_id and demo.youtube_id != empty %}
 
-<div class="video-container">
-
-    {% if demo.enabled and demo.youtube_id != empty %}
-
-        <iframe
-            src="https://www.youtube.com/embed/{{ demo.youtube_id | escape }}"
-            title="EVE Final Product Demonstration"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-
-    {% else %}
-
-        <div class="video-placeholder">
-
-            {% if poster %}
-                <img
-                    src="{{ demo.poster | relative_url }}"
-                    alt="Demonstration video poster">
-            {% endif %}
-
-            <div class="video-placeholder-content">
-
-                <span class="play-symbol">&#9654;</span>
-
-                <h3>Final Product Demonstration</h3>
-
-                <p>Coming Soon</p>
-
-            </div>
-
-        </div>
-
+  <button
+    type="button"
+    class="video-placeholder video-trigger"
+    data-video-id="{{ demo.youtube_id | escape }}"
+    aria-label="Play EVE Final Product Demonstration"
+  >
+    {% if poster %}
+    <img src="{{ demo.poster | relative_url }}" alt="EVE Demonstration Cover" />
     {% endif %}
 
+    <div class="video-placeholder-content">
+      <span class="play-symbol">&#9654;</span>
+    </div>
+  </button>
+
+  {% else %}
+
+  <div class="video-placeholder">
+    {% if poster %}
+    <img src="{{ demo.poster | relative_url }}" alt="EVE Demonstration Cover" />
+    {% endif %}
+
+    <div class="video-placeholder-content">
+      <span class="play-symbol">&#9654;</span>
+
+      <h3>Final Product Demonstration</h3>
+
+      <p>Coming Soon</p>
+    </div>
+  </div>
+
+  {% endif %}
 </div>
+
+<script>
+  document.querySelectorAll(".video-trigger").forEach((button) => {
+    button.addEventListener("click", () => {
+      const videoId = button.dataset.videoId;
+      const iframe = document.createElement("iframe");
+
+      iframe.src =
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(videoId) +
+        "?autoplay=1";
+
+      iframe.title = "EVE Final Product Demonstration";
+
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+
+      iframe.allowFullscreen = true;
+
+      button.replaceWith(iframe);
+    });
+  });
+</script>
