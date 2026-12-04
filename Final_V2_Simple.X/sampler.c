@@ -19,7 +19,7 @@ void sampler_init(void) {
     PRR0 &= ~(1 << PRADC);
     ADMUX = (1 << REFS0);
     DIDR0 = (1 << ADC0D);
-    ADCSRB = (1 << ADTS2) | (1 << ADTS0);  // ADC starts on Timer1 compare B
+    ADCSRB = (1 << ADTS2) | (1 << ADTS0);  // Timer1 compare B starts the ADC
     ADCSRA = (1 << ADEN) | (1 << ADATE) | (1 << ADIE) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
 
     PRR0 &= ~(1 << PRTIM1);
@@ -28,19 +28,19 @@ void sampler_init(void) {
     OCR1B = (uint16_t)T1_TOP;
     TCNT1 = 0;
     TIFR1 = (1 << OCF1B);
-    TCCR1B = (1 << WGM12) | (1 << CS11) | (1 << CS10);  // CTC, clk/64: starts sampling
+    TCCR1B = (1 << WGM12) | (1 << CS11) | (1 << CS10);  // CTC mode, clk/64, sampling starts here
 }
 
 ISR(ADC_vect) {
     uint16_t v = ADC;
-    TIFR1 = (1 << OCF1B);  // clear OCF1B so the next compare can trigger again
+    TIFR1 = (1 << OCF1B);  // clear OCF1B by hand, otherwise the ADC only triggers once
 
     if ((uint8_t)(head - tail) < RING) {
         ring_val[head % RING] = v;
         ring_idx[head % RING] = next_index;
         head++;
     }
-    next_index++;  // counts even when the ring is full, so a lost sample leaves a gap
+    next_index++;  // still +1 when the ring is full, so a lost sample shows up as a gap
 }
 
 bool sampler_pop(uint16_t *value, uint32_t *index) {

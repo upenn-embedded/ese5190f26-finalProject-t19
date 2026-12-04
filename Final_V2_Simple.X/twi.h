@@ -6,6 +6,6 @@
 
 void twi_init(void);
 
-bool twi_read_regs(uint8_t addr, uint8_t reg, uint8_t *out, uint8_t n);
+bool twi_read(uint8_t addr, uint8_t reg, uint8_t *out, uint8_t n);
 
 #endif

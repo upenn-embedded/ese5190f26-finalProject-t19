@@ -3,9 +3,9 @@
 #include "config.h"
 
 #define FS EVE_SAMPLE_RATE_HZ
-#define MWI_LEN 38u  // 150 ms integration window
-#define REFRACTORY 50u  // 200 ms
-#define LEARN_LEN 500u  // learn the signal level for 2 s
+#define MWI_LEN 38u  // 150 ms window
+#define REFRACTORY 50u  // 200 ms, no second beat allowed in this time
+#define LEARN_LEN 500u  // spend the first 2 s learning the signal level
 #define RELEARN 750u
 #define T_WAVE 90u
 #define RR_AVG 8u
@@ -91,22 +91,20 @@ void rpeak_init(void) {
 static uint32_t filter(uint16_t x) {
     pos++;
 
-    box_sum = (uint16_t)(box_sum + x - x_hist[(uint8_t)(pos - 6u) & (H8 - 1u)]);  // low-pass: two 6-point moving sums
+    box_sum = (uint16_t)(box_sum + x - x_hist[(uint8_t)(pos - 6u) & (H8 - 1u)]);  // low-pass filter: two 6-point moving sums
     x_hist[pos & (H8 - 1u)] = x;
     lp_sum = (uint16_t)(lp_sum + box_sum - box_hist[(uint8_t)(pos - 6u) & (H8 - 1u)]);
     box_hist[pos & (H8 - 1u)] = box_sum;
 
     lp_sum32 = lp_sum32 + lp_sum - lp_hist[(uint8_t)(pos - 32u) & (H64 - 1u)];
     lp_hist[pos & (H64 - 1u)] = lp_sum;
-    int32_t hp = 32l * (int32_t)lp_hist[(uint8_t)(pos - 16u) & (H64 - 1u)] - (int32_t)lp_sum32;  // high-pass: delayed sample minus 32-point mean
+    int32_t hp = 32l * (int32_t)lp_hist[(uint8_t)(pos - 16u) & (H64 - 1u)] - (int32_t)lp_sum32;  // high-pass filter: delayed sample minus the 32-point average
 
     int16_t bp = (int16_t)(hp / 1024);
     bp_hist[pos & (H8 - 1u)] = bp;
 
-    int16_t d = (int16_t)(2 * bp + bp_hist[(uint8_t)(pos - 1u) & (H8 - 1u)]  // 5-point derivative
-                          - bp_hist[(uint8_t)(pos - 3u) & (H8 - 1u)]
-                          - 2 * bp_hist[(uint8_t)(pos - 4u) & (H8 - 1u)]);
-    uint32_t sq = (uint32_t)((int32_t)d * d);  // square
+    int16_t d = (int16_t)(2 * bp + bp_hist[(uint8_t)(pos - 1u) & (H8 - 1u)] - bp_hist[(uint8_t)(pos - 3u) & (H8 - 1u)] - 2 * bp_hist[(uint8_t)(pos - 4u) & (H8 - 1u)]);  // 5-point derivative
+    uint32_t sq = (uint32_t)((int32_t)d * d);  // square it
 
     mwi_sum = mwi_sum + sq - sq_ring[sq_pos];
     sq_ring[sq_pos] = sq;
@@ -126,7 +124,7 @@ static uint32_t locate_r(uint32_t current_index) {
             best_k = k;
         }
     }
-    return current_index - best_k;  // R = highest raw sample 20-60 samples back
+    return current_index - best_k;  // R peak = highest raw sample 20 to 60 samples back
 }
 
 static void rate_update(uint32_t r_index, rpeak_beat_t *beat) {
@@ -154,7 +152,7 @@ static void rate_update(uint32_t r_index, rpeak_beat_t *beat) {
             if (diff < 0) {
                 diff = -diff;
             }
-            if (5ul * (uint32_t)diff > sum) {  // irregular: > 20 % off the mean R-R
+            if (5ul * (uint32_t)diff > sum) {  // irregular if more than 20% away from the average R-R
                 flags |= BEAT_IRREGULAR;
             }
         }
@@ -173,7 +171,7 @@ static void rate_update(uint32_t r_index, rpeak_beat_t *beat) {
         for (uint8_t i = 0; i < rr_n; i++) {
             sum += rr[i];
         }
-        bpm_x10 = (uint16_t)((600000ul * rr_n + sum / 2u) / sum);  // BPM x 10 from the mean of up to 8 R-R
+        bpm_x10 = (uint16_t)((600000ul * rr_n + sum / 2u) / sum);  // BPM x 10, from the average of the last (up to) 8 R-R intervals
     }
     if (bpm_x10 > 1000u) {
         flags |= BEAT_TACHY;
@@ -210,7 +208,7 @@ bool rpeak_push(uint16_t value, uint32_t index, rpeak_beat_t *beat) {
         }
         learn_sum += mwi / 256u;
         if (learn_count == LEARN_LEN) {
-            if (learn_max < MIN_LEARNED_PEAK) {  // only noise so far: keep learning
+            if (learn_max < MIN_LEARNED_PEAK) {  // nothing bigger than noise yet, keep learning
                 start_learning();
             } else {
                 spk = (int32_t)(learn_max / 2u);
@@ -220,7 +218,7 @@ bool rpeak_push(uint16_t value, uint32_t index, rpeak_beat_t *beat) {
         }
         return false;
     }
-    if (index - last_event > RELEARN) {  // no beat for 3 s: learn again
+    if (index - last_event > RELEARN) {  // no beat for 3 s, start learning again
         start_learning();
         restart_rate();
         return false;
@@ -238,7 +236,7 @@ bool rpeak_push(uint16_t value, uint32_t index, rpeak_beat_t *beat) {
     if (have_r && r - last_r <= REFRACTORY) {
         return false;
     }
-    if (have_r && r - last_r < T_WAVE && peak < last_qrs_peak / 2) {  // small and early: a T wave
+    if (have_r && r - last_r < T_WAVE && peak < last_qrs_peak / 2) {  // smaller and too early, probably a T wave
         npk += (peak - npk) / 8;
         return false;
     }

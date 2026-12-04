@@ -1,3 +1,20 @@
+/*
+ * How the whole program works:
+ * Timer1 triggers an ADC conversion every 4 ms (250 Hz).
+ * After each conversion, the ADC ISR only puts the result and its index into a ring buffer.
+ * In the main while loop, pump_samples() takes the samples out one by one:
+ *   1. take one sample out of the ring buffer
+ *   2. if the index jumped (some samples were lost), send the samples collected so far right away
+ *   3. add the sample to pend_val, which holds at most 10 samples
+ *   4. call on_sample(v, idx): draw the sample on the LCD, and if a heart beat is found,
+ *      send a BEAT frame, start the buzzer and update the numbers on the LCD
+ *   5. once pend_val has 10 samples, send them as one SAMPLES frame
+ * After that, if there was no beat for 3 s, the heart rate on the LCD changes to "--".
+ * once_a_second() checks if 1 s has passed. If so, it reads the temperature, shows it on the LCD
+ * and sends a STATUS frame.
+ * Last, display_task() draws one small piece of the screen and buzzer_stop_if_due() turns the
+ * buzzer off after 50 ms.
+ */
 #include "config.h"
 
 #include <avr/interrupt.h>
@@ -31,7 +48,7 @@ static void put_u32(uint8_t *p, uint32_t v) {
 
 static void send_status(void) {
     uint8_t p[5];
-    p[0] = EVE_PROTO_VERSION;  // first byte, so the web app can spot an older board
+    p[0] = EVE_PROTO_VERSION;  // version goes first so the web app can tell an old board apart
     p[1] = EVE_FW_MAJOR;
     p[2] = EVE_FW_MINOR;
     put_u16(&p[3], (uint16_t)temp_centi);
@@ -59,7 +76,7 @@ static void send_samples(uint32_t first, const uint16_t *val, uint8_t n) {
 
 static void on_sample(uint16_t v, uint32_t idx) {
     display_push_sample(v);
-    if (rpeak_push(v, idx, &beat)) {  // a beat: BEAT frame, beep, LCD
+    if (rpeak_push(v, idx, &beat)) {  // found a beat: send BEAT, beep, update the LCD
         send_beat();
         last_beat_at = idx;
         buzzer_start(idx);
@@ -78,7 +95,7 @@ static void pump_samples(void) {
         if (!sampler_pop(&v, &idx)) {
             return;
         }
-        if (pend_n > 0 && idx != pend_first + pend_n) {  // gap in indices: send what we have first
+        if (pend_n > 0 && idx != pend_first + pend_n) {  // index jumped: send what we already have first
             send_samples(pend_first, pend_val, pend_n);
             pend_n = 0;
         }
@@ -117,7 +134,7 @@ int main(void) {
     sei();
 
     static const uint8_t sync = 0x00;
-    uart_write(&sync, 1);  // lone 0x00 so the first frame is not lost
+    uart_write(&sync, 1);  // send one 0x00 first so the PC can sync to the first frame
     send_status();
 
     while (1) {
@@ -125,7 +142,7 @@ int main(void) {
 
         uint32_t now = sampler_next_index();
         if (now - last_beat_at >= EVE_NO_BEAT_SAMPLES) {
-            display_set_beat(0, 0, 0);  // "--"; repeat calls redraw nothing
+            display_set_beat(0, 0, 0);  // show "--" (calling it again does not redraw anything)
         }
         once_a_second(now);
         display_task();
