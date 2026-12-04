@@ -373,7 +373,7 @@ img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.3;
+    opacity: 1;
 }
 
 .video-placeholder-content {
@@ -538,4 +538,35 @@ img {
     color: var(--primary);
     font-size: 32px;
     margin: 8px 0 24px;
+}
+
+/* Custom Video Cover */
+
+.video-trigger {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.video-trigger > img {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.video-trigger:hover > img {
+    opacity: 1;
+}
+
+.video-trigger .play-symbol {
+    background: rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease;
+}
+
+.video-trigger:hover .play-symbol {
+    transform: scale(1.1);
+}
+
+.video-trigger .video-placeholder-content {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }

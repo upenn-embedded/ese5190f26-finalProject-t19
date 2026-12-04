@@ -1,6 +1,6 @@
 demo:
-  enabled: false
-  youtube_id: ""
+  enabled: true
+  youtube_id: "bWDL2Nj9OhQ"
   poster: "/assets/media/demo-poster.jpg"
 
 hero:
