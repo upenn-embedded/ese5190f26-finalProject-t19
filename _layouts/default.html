@@ -17,6 +17,7 @@
           href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 
+
 <body>
 
     {% include header.html %}
@@ -27,6 +28,35 @@
 
     {% include footer.html %}
 
+    <!-- Fullscreen Keyboard Shortcut -->
+    <script>
+        document.addEventListener("keydown", async (event) => {
+            if (
+                event.key.toLowerCase() !== "f" ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey ||
+                event.repeat
+            ) return;
+
+            if (
+                event.target.matches("input, textarea, select") ||
+                event.target.isContentEditable
+            ) return;
+
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.error("Fullscreen error:", error);
+            }
+        });
+    </script>
+
 </body>
+
 
 </html>
