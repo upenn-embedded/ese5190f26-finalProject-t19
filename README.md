@@ -587,7 +587,25 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 ### 1. Video
 
+[![EVE Project Demo](assets/media/demo-poster.jpg)](https://youtu.be/bWDL2Nj9OhQ?si=VqKqYosPZsSxc9R7)
+
+Click the image above or the following link for our demo video: https://www.youtube.com/watch?v=bWDL2Nj9OhQ 
+
+
 ### 2. Images
+
+Below is our main representative image of our device: ![alt text](assets/media/hero.jpg)
+
+Below is the front of our device: ![alt text](assets/media/product-front.jpg)
+
+Below is the side of our device: ![alt text](assets/media/product-side.jpg)
+
+Below is the back of our device: ![alt text](assets/media/product-back.jpg)
+
+Below is the interior of our device: ![alt text](assets/media/product-interior.jpg)
+
+Below is our device's web application: ![alt text](assets/media/web-app.jpg)
+
 
 ### 3. Results
 
