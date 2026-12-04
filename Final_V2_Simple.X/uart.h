@@ -5,6 +5,6 @@
 
 void uart_init(void);
 
-void uart_write(const uint8_t *data, uint16_t n);
+void uart_write(const uint8_t *data, uint8_t n);
 
 #endif

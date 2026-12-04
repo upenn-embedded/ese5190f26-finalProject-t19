@@ -2,6 +2,21 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group/>
+        <group>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/uart.h</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/display.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/tmp119.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/twi.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/protocol.h</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/twi.h</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/protocol.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/rpeak.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/sampler.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/main.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/buzzer.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/tmp119.h</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/uart.c</file>
+            <file>file:/Users/wangxicheng/Desktop/MAPLAB%20Projects/FinalProject_V2/Final_V2_Simple.X/sampler.h</file>
+        </group>
     </open-files>
 </project-private>

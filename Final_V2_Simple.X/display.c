@@ -120,7 +120,7 @@ void display_push_sample(uint16_t value) {
         return;
     }
     acc_n = 0;
-    colq_lo[colq_head & (COLQ - 1u)] = acc_lo;  // one column per 16 ms, drawn in ~0.4 ms
+    colq_lo[colq_head & (COLQ - 1u)] = acc_lo;  // a new column every 16 ms, drawing it only takes about 0.4 ms
     colq_hi[colq_head & (COLQ - 1u)] = acc_hi;
     colq_head++;
 }
@@ -155,7 +155,7 @@ static void draw_column(uint16_t lo, uint16_t hi) {
                 span = MIN_SPAN;
             }
             uint16_t mid = (uint16_t)((sweep_lo + sweep_hi) / 2u);
-            uint16_t half = (uint16_t)(span / 2u + span / 8u);  // auto-scale each sweep, 1/8 margin
+            uint16_t half = (uint16_t)(span / 2u + span / 8u);  // rescale at the start of each sweep, leave 1/8 margin
             scale_lo = mid > half ? mid - half : 0;
             scale_hi = (uint16_t)(mid + half);
         }
@@ -173,7 +173,7 @@ static void draw_column(uint16_t lo, uint16_t hi) {
     if (prev_y > y_bot) {
         y_bot = prev_y;
     }
-    LCD_drawVLine(pen_x, y_top, y_bot, C_TRACE);  // min-max line keeps narrow R waves visible
+    LCD_drawVLine(pen_x, y_top, y_bot, C_TRACE);  // draw from min to max so sharp R peaks don't get lost
     prev_y = (uint8_t)((y_of(hi) + y_of(lo)) / 2u);
     pen_x = (uint8_t)(pen_x + 1u == LCD_WIDTH ? 0u : pen_x + 1u);
 }
@@ -220,7 +220,7 @@ static void draw_status(void) {
     LCD_drawString(124, 2, (char *)rhythm, C_BAD, C_BAR);
 }
 
-void display_task(void) {  // one small drawing job per call
+void display_task(void) {  // only one small drawing job each time it is called
     if (colq_tail != colq_head) {
         uint8_t k = colq_tail & (COLQ - 1u);
         draw_column(colq_lo[k], colq_hi[k]);
