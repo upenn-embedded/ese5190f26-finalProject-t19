@@ -460,6 +460,14 @@ Ricardo: For our demo, everything went according to plan. Both the real time hea
 
 ![1795648428906](image/README/1795648428906.png)
 
+The main hardware component was a signal conditioning circuit. The purpose of this circuit is to shift signal received from BIOPAC to 2.5V and amplify it with a gain of 101. R1 and R2 create a voltage reference of 2.5V. C2 stabilizes the reference voltage and OA1 acts as a buffer for the reference voltage. C1 and R3 act as a high pass filter and remove DC components of BIOPAC ECG signals. R3 then biases the ECG signal around 2.5V instead of 0V. OA2, R4 and R5 finally amplify the signal with a gain of 101.
+Doing Circuit Analysis, the voltage of original signal (Vin) becomes:
+Vout = Vref + 101Vin
+Image of the Circuit Schematic in github repository:
+image\README\1795153997139.png
+
+The other hardware components were the breadboards connected to the ATmega328pb, LCD screen and buzzer. The signal conditioning circuitry was directly connected to this circuit as seen in the images of the open enclosure in our gallery.
+
 Eric: Showed the completed HRS, and physical laser cutting of the enclosure. Outward facing components like the LCD display fit snug into the enclosure.
 
 ![alt text](image/mvpdemoenclosure.png)
@@ -530,13 +538,13 @@ Xicheng Wang: I had already completed the validation of all SRS requirements and
 
 Ricardo: In terms of HRS validation, we still need to see whether we have completed HRS-4. However, all other standards have been validated either by Eric or Xicheng (Richard).
 
-Eric: 
+Eric:
 
-HRS 02 (I2C communication of the temperature sensor) was validated through the use of an oscilloscope, capturing the I2C communication of the sensor with our microcontroller. Image shown below: 
+HRS 02 (I2C communication of the temperature sensor) was validated through the use of an oscilloscope, capturing the I2C communication of the sensor with our microcontroller. Image shown below:
 
 ![alt text](image/HRS07_img5.jpg)
 
-HRS 06 (all components operate at expected levels) was completed. The components analyzed included: microcontroller supply, LCD, TMP119 temperature sensor, and TMP119 I2C logic proper logic levels, and buzzer operation. 
+HRS 06 (all components operate at expected levels) was completed. The components analyzed included: microcontroller supply, LCD, TMP119 temperature sensor, and TMP119 I2C logic proper logic levels, and buzzer operation.
 
 Microcontroller supply at proper voltage levels (proper levels around 5V):
 ![alt text](image/HRS07_img1.jpg)
@@ -550,7 +558,6 @@ TMP119 temperature sensor voltage levels (proper levels around 5V):
 TMP119 temperature sensor I2C logic levels readable by microcontroller (above 3.5V):
 ![alt text](image/HRS07_img4.jpg)![alt text](image/HRS07_img5.jpg)![alt text](image/HRS07_img6.jpg)![alt text](image/HRS07_img7.jpg)
 
-
 Buzzer triggering has proper period/frequency according to our design (expected 400 us period length, 2.5kHz frequency, and 50ms trigger per heart beat):
 ![alt text](image/HRS04.jpg)![alt text](image/HRS04_img2.jpg)
 
@@ -558,7 +565,7 @@ Buzzer triggering has proper period/frequency according to our design (expected 
 
 Ricardo: My tasks for the final demo include downloading and testing the biopac software as well as reducing the size of our signal conditioning system.
 
-Eric: I have to validate the remaining hardware requirement (HRS03), and finalize/improve the enclosure to fit the entire circuitry. I plan to have a multi-compartment enclosure for our design. 
+Eric: I have to validate the remaining hardware requirement (HRS03), and finalize/improve the enclosure to fit the entire circuitry. I plan to have a multi-compartment enclosure for our design.
 
 Xicheng Wang: The software and firmware components of the project are now approaching completion. Therefore, my future work will mainly focus on two areas.
 
@@ -582,7 +589,6 @@ Ricardo: [docs.google.com/presentation/d/1JztSrjU2VYdUDX84IOOnGWXNUX4F1TLYemVdiS
 
 ## Final Report
 
-
 ## Visit Our Project Website!
 
 ### **[Click here to explore the EVE Project Website](https://upenn-embedded.github.io/ese5190f26-finalProject-t19/)**
@@ -593,8 +599,7 @@ Here is the link: https://upenn-embedded.github.io/ese5190f26-finalProject-t19/
 
 [![EVE Project Demo](assets/media/demo-poster.jpg)](https://youtu.be/bWDL2Nj9OhQ?si=VqKqYosPZsSxc9R7)
 
-Click the image above or the following link for our demo video: https://www.youtube.com/watch?v=bWDL2Nj9OhQ 
-
+Click the image above or the following link for our demo video: https://www.youtube.com/watch?v=bWDL2Nj9OhQ
 
 ### 2. Images
 
@@ -610,23 +615,33 @@ Below is the interior of our device: ![alt text](assets/media/product-interior.j
 
 Below is our device's web application: ![alt text](assets/media/web-app.jpg)
 
-
 ### 3. Results
 
 #### 3.1 Software Requirements Specification (SRS) Results
 
-| ID     | Description                                                                                               | Validation Outcome                                                                          |
-| ------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds. | Confirmed, logged output from the MCU is saved to "validation" folder in GitHub repository. |
+| ID     | Description                                                                                                                                                                               | Validation Outcome                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SRS-01 | The firmware shall sample the ECG analog input at a rate of at least 250 samples/s using timer-controlled ADC sampling.                                                                   | Confirmed, we toggled PD5 after each ADC sampling completion and used an oscilloscope to measure the resulting square wave frequency, which exactly matched the expected sampling rate. The output is saved in `image/README/Sampling rate.jpeg`.                                                                                                                                                                                                                                           |
+| SRS-02 | For stable periodic simulated ECG inputs at 60, 90, and 120 BPM, the firmware shall estimate heart rate with an error of no more than ±5 BPM within 10 seconds of waveform stabilization. | Confirmed, we used a waveform generator to produce simulated ECG signals at several preset heart rates and connected them to our system. By observing the waveforms on both the LCD and the web application, we verified that the displayed heart rates matched the generated signals. The test results are saved in `image/README/60down.jpeg`, `image/README/60up.png`, `image/README/90down.jpeg`, `image/README/90up.jpeg`, `image/README/120down.jpeg`, and `image/README/120up.jpeg`. |
+| SRS-04 | The firmware shall continuously transmit ECG samples to the computer via UART at a rate of at least 250 samples/s, without sample loss during a 60-second test.                           | Confirmed, we performed recording and transmission tests in the web application for different durations, including a 60-second test. The results showed no packet loss and no corrupted frames. The test result is saved in `image/README/SRS04.png`.                                                                                                                                                                                                                                       |
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
-| ID     | Description                                                                                                                        | Validation Outcome                                                                                                      |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. | Confirmed, sensed obstacles up to 15cm. Video in "validation" folder, shows tape measure and logged output to terminal. |
-|        |                                                                                                                                    |                                                                                                                         |
+| ID     | Description                                                                                                           | Validation Outcome                                                                                                                                                                                                                                                                                                                            |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HRS-02 | The system shall integrate an Adafruit TMP119 digital temperature sensor connected to the MCU I2C bus.                | Confirmed, we read the sensor ID and temperature registers and captured successful I2C transactions to verify communication between the temperature sensor and the MCU. The test results are saved in `image/HRS02_img5.jpg`, `image/HRS02_img6.jpg`, and `image/HRS02_img7.jpg`.                                                             |
+| HRS-04 | The system shall convert ECG signal into a format readable for the microcontroller by shifting and amplifying signal. | Confirmed, we used an AD3 oscilloscope to verify that the circuit correctly amplified and shifted the ECG signal. The oscilloscope showed a signal with a maximum amplitude of 1 V, centered around 2.5 V. The conditioned signal was then fed to the ATmega328PB for analysis. The test result is saved in `image/README/1795214759694.png`. |
+| HRS-06 | All connected devices shall receive supply and logic levels compatible with their respective board specifications.    | Confirmed, we measured the power supply rails and I2C logic-high voltage levels and compared them against the respective component datasheets before full system integration. The test results are saved in `image/HRS06_img1.jpg`, `image/HRS06_img2.jpg`, `image/HRS06_img3.jpg`, and `image/HRS06_img4.jpg`.                               |git add .
 
 ### 4. Conclusion
+
+We learned a bunch while building EVE. We learned how to build signal conditioning circuits, work with real-time medical data, integrate communication protocols, and design data frames. Overall, the process went smoothly, though we ran into plenty of detailed trade-offs and technical puzzles along the way. On the software side, to avoid adding unnecessary complexity with an RTOS, we implemented a ring buffer instead. On the hardware side, we encountered a ground loop issue, which we eventually managed to resolve.
+
+Everything ended up aligning as needed. We were able to obtain the necessary resources from both BIOPAC and the BE Lab to demo our device in real time. We are proud to have developed a functioning integrated system that can help patients with arrhythmia regularly check their cardiac signals without needing to go to a hospital. Through this project, we gained the experience of developing a working product under a strict deadline, making it one of our first project experiences that truly reflects industry standards.
+
+Due to our parts arriving two weeks late—an obstacle we hadn't anticipated—we had to pivot and plan a different strategy for our data collection. Looking back, what we could have done differently is ordering the parts earlier, as well as having more backup plans and alternative options ready.
+
+The next steps for the project include deploying a website on AWS or Google Cloud, building our own isolator so the product can be used independently without BIOPAC, and making the enclosure look cleaner.
 
 ## References
 
