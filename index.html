@@ -192,41 +192,95 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="validation">
-  <p class="section-number">06 / VALIDATION</p>
+    <p class="section-number">06 / VALIDATION</p>
 
-  <h2>Requirements Validation</h2>
+    <h2>Requirements Validation</h2>
 
-  <div class="validation-grid">
-    <article class="feature-card" id="srs-validation">
-      <h3>Software Requirements (SRS)</h3>
+    <div class="validation-grid">
 
-      <p>
-        Test methods, measured results, and validation evidence for software
-        requirements.
-      </p>
+        <!-- Software Requirements -->
+        <article class="feature-card" id="srs-validation">
+            <h3>Software Requirements (SRS)</h3>
 
-      <p class="pending-note">Final validation report in preparation.</p>
+            <div class="validation-summary">
+                <span class="validation-score">3/3</span>
+                <span class="validation-label">
+                    Selected requirements validated
+                </span>
+            </div>
 
-      <a href="{{ '/documentation.html' | relative_url }}#final-report">
-        View Final Report
-      </a>
-    </article>
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>SRS-01 · ECG Sampling</strong>
+                    <p>250 samples/s verified through timer-controlled ADC sampling and oscilloscope measurements.</p>
+                </div>
+            </div>
 
-    <article class="feature-card" id="hrs-validation">
-      <h3>Hardware Requirements (HRS)</h3>
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>SRS-02 · Heart Rate Accuracy</strong>
+                    <p>Accurate heart rate measurements at 60, 90, and 120 BPM using simulated ECG signals.</p>
+                </div>
+            </div>
 
-      <p>
-        Test methods, measured results, and validation evidence for hardware
-        requirements.
-      </p>
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>SRS-04 · UART Data Integrity</strong>
+                    <p>Zero packet loss and zero corrupted frames during a 60-second transmission test.</p>
+                </div>
+            </div>
 
-      <p class="pending-note">Final validation report in preparation.</p>
+            <a class="validation-link"
+                href="{{ '/documentation.html' | relative_url }}#31-software-requirements-specification-srs-results">
+                View Detailed SRS Results &rarr;
+            </a>
+        </article>
 
-      <a href="{{ '/documentation.html' | relative_url }}#final-report">
-        View Final Report
-      </a>
-    </article>
-  </div>
+        <!-- Hardware Requirements -->
+        <article class="feature-card" id="hrs-validation">
+            <h3>Hardware Requirements (HRS)</h3>
+
+            <div class="validation-summary">
+                <span class="validation-score">3/3</span>
+                <span class="validation-label">
+                    Selected requirements validated
+                </span>
+            </div>
+
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>HRS-02 · Temperature Sensor</strong>
+                    <p>Successful TMP119 register reads and I2C communication with the microcontroller.</p>
+                </div>
+            </div>
+
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>HRS-04 · ECG Signal Conditioning</strong>
+                    <p>Conditioned ECG signal with a maximum amplitude of 1 V, centered around 2.5 V.</p>
+                </div>
+            </div>
+
+            <div class="validation-item">
+                <span class="validation-check">&#10003;</span>
+                <div>
+                    <strong>HRS-06 · Electrical Compatibility</strong>
+                    <p>Power supply rails and I2C logic levels verified against component specifications.</p>
+                </div>
+            </div>
+
+            <a class="validation-link"
+                href="{{ '/documentation.html' | relative_url }}#32-hardware-requirements-specification-hrs-results">
+                View Detailed HRS Results &rarr;
+            </a>
+        </article>
+
+    </div>
 </section>
 
 <!-- =========================
@@ -234,16 +288,60 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="conclusion">
-  <p class="section-number">07 / REFLECTION</p>
+    <p class="section-number">07 / REFLECTION</p>
 
-  <h2>Conclusion</h2>
+    <h2>Conclusion</h2>
 
-  <p class="pending-note">Final project reflection coming soon.</p>
+    <p>
+        Through the development of EVE, our team successfully integrated
+        embedded hardware, real-time ECG acquisition, communication
+        protocols, and a full-stack web application into a functional
+        prototype. This project provided valuable experience in developing
+        an integrated system under a strict deadline.
+    </p>
 
-  <a href="{{ '/documentation.html' | relative_url }}#final-report">
-    Read the Final Report
-  </a>
+    <div class="reflection-grid">
+
+        <article class="feature-card">
+            <h3>Technical Achievements</h3>
+
+            <ul>
+                <li>Real-time ECG acquisition and visualization</li>
+                <li>Analog signal conditioning</li>
+                <li>Embedded and web application integration</li>
+                <li>Reliable communication protocols</li>
+            </ul>
+        </article>
+
+        <article class="feature-card">
+            <h3>Lessons Learned</h3>
+
+            <ul>
+                <li>Hardware and software co-design</li>
+                <li>Ring buffer implementation</li>
+                <li>Ground loop troubleshooting</li>
+                <li>Project planning and contingency strategies</li>
+            </ul>
+        </article>
+
+        <article class="feature-card">
+            <h3>Future Development</h3>
+
+            <ul>
+                <li>Cloud deployment on AWS or Google Cloud</li>
+                <li>Independent ECG signal isolation</li>
+                <li>Improved enclosure design</li>
+            </ul>
+        </article>
+
+    </div>
+
+    <a class="validation-link"
+        href="{{ '/documentation.html' | relative_url }}#4-conclusion">
+        Read the Full Conclusion &rarr;
+    </a>
 </section>
+
 
 <!-- =========================
      10. Project Documentation
