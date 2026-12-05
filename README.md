@@ -582,12 +582,34 @@ Ricardo: [docs.google.com/presentation/d/1JztSrjU2VYdUDX84IOOnGWXNUX4F1TLYemVdiS
 
 ## Final Report
 
-Don't forget to make the GitHub pages public website!
-If you’ve never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide): [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
+
+## Visit Our Project Website!
+
+### **[Click here to explore the EVE Project Website](https://upenn-embedded.github.io/ese5190f26-finalProject-t19/)**
+
+Here is the link: https://upenn-embedded.github.io/ese5190f26-finalProject-t19/
 
 ### 1. Video
 
+[![EVE Project Demo](assets/media/demo-poster.jpg)](https://youtu.be/bWDL2Nj9OhQ?si=VqKqYosPZsSxc9R7)
+
+Click the image above or the following link for our demo video: https://www.youtube.com/watch?v=bWDL2Nj9OhQ 
+
+
 ### 2. Images
+
+Below is our main representative image of our device: ![alt text](assets/media/hero.jpg)
+
+Below is the front of our device: ![alt text](assets/media/product-front.jpg)
+
+Below is the side of our device: ![alt text](assets/media/product-side.jpg)
+
+Below is the back of our device: ![alt text](assets/media/product-back.jpg)
+
+Below is the interior of our device: ![alt text](assets/media/product-interior.jpg)
+
+Below is our device's web application: ![alt text](assets/media/web-app.jpg)
+
 
 ### 3. Results
 
