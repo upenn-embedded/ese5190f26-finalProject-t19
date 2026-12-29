@@ -429,6 +429,10 @@ img {
     color: var(--primary);
 }
 
+.feature-card-wide {
+    grid-column: 1 / -1;
+}
+
 .feature-value {
     font-size: 34px;
     color: var(--accent);
@@ -702,4 +706,790 @@ img {
     .validation-summary {
         gap: 10px;
     }
+}
+
+
+
+/* =========================
+   Version Labels
+   ========================= */
+
+.version-grid,
+.firmware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.version-grid .feature-card,
+.firmware-grid .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.version-grid .feature-card p,
+.firmware-grid .feature-card p {
+    margin: 0 0 8px;
+}
+
+.version-grid .feature-card h3,
+.firmware-grid .feature-card h3 {
+    margin: 12px 0;
+}
+
+.version-grid .validation-link,
+.firmware-grid .validation-link {
+    margin-top: auto;
+}
+
+.version-card-current {
+    border-color: var(--accent);
+}
+
+.version-tag,
+.environment-tag,
+.status-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #e1f3ee;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.environment-tag {
+    background: #e8eef2;
+    color: var(--primary);
+}
+
+.version-note,
+.scope-note {
+    padding: 14px 18px;
+    background: #eef5f5;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.scope-note {
+    margin: 24px 0 0;
+}
+
+.card-note {
+    margin: -8px 0 12px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+
+/* =========================
+   V2.0 Page
+   ========================= */
+
+.content-section .subsection-title {
+    margin: 40px 0 16px;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.detail-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.detail-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.detail-list li:last-child {
+    margin-bottom: 0;
+}
+
+.detail-list strong {
+    color: var(--primary);
+}
+
+/* Architecture diagram */
+
+.arch-figure {
+    margin: 0 0 24px;
+    container-type: inline-size;
+}
+
+.arch-figure figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+.arch-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.arch-narrow {
+    display: none;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.arch-zone {
+    fill: #f8fafc;
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+}
+
+.arch-zone-title,
+.arch-net-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.arch-zone-title {
+    fill: var(--primary);
+}
+
+.arch-net-title {
+    fill: #64748b;
+}
+
+.arch-zone-sub,
+.arch-box-text,
+.arch-link-text,
+.arch-foot {
+    font-size: 12px;
+    fill: #475569;
+}
+
+.arch-box {
+    fill: var(--white);
+    stroke: var(--primary);
+    stroke-width: 1.5;
+}
+
+.arch-box-muted {
+    stroke: #94a3b8;
+}
+
+.arch-box-title {
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--primary);
+}
+
+.arch-box-muted + .arch-box-title {
+    font-size: 13px;
+}
+
+.arch-link {
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 1.75;
+}
+
+.arch-link-secure {
+    stroke: var(--accent);
+    stroke-width: 2.25;
+}
+
+.arch-arrow {
+    fill: #64748b;
+    fill: context-stroke;
+}
+
+.arch-link-title {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--primary);
+}
+
+/* Tables */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.table-scroll .data-table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table thead th {
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.data-table tbody th {
+    color: var(--primary);
+}
+
+.comparison-table th:first-child {
+    width: 20%;
+}
+
+.comparison-table th,
+.comparison-table td {
+    width: 40%;
+}
+
+/* Security layers */
+
+.security-layers {
+    margin-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.security-layer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.security-question h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+}
+
+.security-layer-plain .security-question h3 {
+    color: #64748b;
+}
+
+.security-question p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--primary);
+}
+
+.security-limit {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.content-section .security-limit {
+    line-height: 1.6;
+}
+
+.flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.flow-steps li {
+    position: relative;
+    padding: 4px 0 4px 48px;
+    counter-increment: step;
+}
+
+.flow-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 32px;
+    text-align: center;
+}
+
+.flow-steps strong,
+.flow-steps span {
+    display: block;
+}
+
+.flow-steps strong {
+    color: var(--primary);
+}
+
+.flow-steps span {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.limits-card {
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.limits-card h3 {
+    margin: 0;
+    color: var(--primary);
+}
+
+/* Engineering challenges */
+
+.challenge {
+    padding: 28px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.challenge:last-child {
+    padding-bottom: 0;
+}
+
+.challenge h3 {
+    margin: 0 0 16px;
+    color: var(--primary);
+}
+
+.challenge dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin: 0;
+}
+
+.challenge dt,
+.environment-key dt {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.challenge dd,
+.environment-key dd {
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #475569;
+}
+
+.challenge .environment-tag {
+    display: table;
+    margin-top: 10px;
+}
+
+/* Results */
+
+.result-card .feature-value {
+    display: block;
+    margin-top: 14px;
+    line-height: 1.2;
+}
+
+.environment-key {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 28px 0 0;
+}
+
+@media (max-width: 900px) {
+
+    .environment-key,
+    .flow-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .version-grid,
+    .firmware-grid,
+    .challenge dl,
+    .security-layer {
+        grid-template-columns: 1fr;
+    }
+
+    .security-layer {
+        gap: 16px;
+    }
+
+    /* Tables become stacked rows, each cell labelled with its column. */
+    .table-scroll .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .table-scroll .data-table th,
+    .table-scroll .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .data-table thead {
+        display: none;
+    }
+
+    .table-scroll .data-table tr {
+        padding: 14px 0;
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .table-scroll .data-table th,
+    .table-scroll .data-table td {
+        padding: 4px 0;
+        border: 0;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .environment-key,
+    .flow-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The diagram follows the width of its own column. */
+@container (max-width: 860px) {
+
+    .arch-wide {
+        display: none;
+    }
+
+    .arch-narrow {
+        display: block;
+    }
+}
+
+
+/* =========================
+   Page Navigation
+   ========================= */
+
+/* Lies over the page at the left edge, so the page itself stays centered. */
+.section-nav {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    z-index: 910;
+    transform: translateY(-50%);
+}
+
+.section-nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 10px;
+    border: 0;
+    border-radius: 0 10px 10px 0;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    writing-mode: vertical-rl;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(21, 59, 72, 0.25);
+}
+
+.section-nav-panel {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 260px;
+    max-width: calc(100vw - 48px);
+    max-height: 70vh;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 8px 28px rgba(21, 59, 72, 0.22);
+    visibility: hidden;
+    transform: translate(-105%, -50%);
+    transition: transform 0.22s ease-out, visibility 0.22s;
+}
+
+.section-nav.is-open .section-nav-panel {
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+.section-nav-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.section-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.section-nav a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.section-nav a:hover {
+    background: #eef5f5;
+    color: var(--primary);
+}
+
+.section-nav a.is-current {
+    background: #e1f3ee;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.section-nav a:focus-visible,
+.section-nav-toggle:focus-visible,
+.floating-link:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 2px;
+}
+
+.section-nav li ul {
+    display: none;
+    padding-left: 12px;
+}
+
+.section-nav li.is-open > ul {
+    display: block;
+}
+
+.section-nav li ul a {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.floating-link {
+    --link-width: 150px;
+    position: fixed;
+    top: 34vh;
+    /* Centered slightly left of the middle of the free margin beside the 1152px content card. */
+    right: max(12px, calc((50vw - 576px) * 0.57 - var(--link-width) / 2));
+    z-index: 900;
+    width: var(--link-width);
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #d2430b;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(210, 67, 11, 0.45);
+    animation: floating-link-hop 1.8s ease-in-out infinite;
+}
+
+.floating-link:hover,
+.floating-link:focus-visible {
+    background: #a83408;
+    color: var(--white);
+    text-decoration: none;
+    animation-play-state: paused;
+}
+
+.floating-link-wide {
+    --link-width: 184px;
+}
+
+.floating-link-short {
+    display: none;
+}
+
+@media (min-width: 1600px) {
+
+    .floating-link {
+        --link-width: 168px;
+        padding: 18px 22px;
+        font-size: 18px;
+    }
+
+    .floating-link-wide {
+        --link-width: 226px;
+    }
+
+    .floating-link-live {
+        --link-width: 190px;
+    }
+}
+
+@keyframes floating-link-hop {
+
+    0%, 50%, 100% {
+        transform: translateY(0);
+    }
+
+    15% {
+        transform: translateY(-16px);
+    }
+
+    30% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-7px);
+    }
+}
+
+/* The link to the running application: its own color, and a heartbeat instead of a hop. */
+.floating-link-live {
+    border-radius: 28px;
+    background: #1257e6;
+    box-shadow: 0 6px 20px rgba(18, 87, 230, 0.4);
+    animation: floating-link-beat 1.6s ease-out infinite;
+}
+
+.floating-link-live:hover,
+.floating-link-live:focus-visible {
+    background: #0c3fab;
+}
+
+.floating-link-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: floating-link-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes floating-link-beat {
+
+    0% {
+        transform: scale(1);
+        box-shadow: 0 6px 20px rgba(18, 87, 230, 0.4), 0 0 0 0 rgba(18, 87, 230, 0.5);
+    }
+
+    12% {
+        transform: scale(1.09);
+    }
+
+    24% {
+        transform: scale(1);
+    }
+
+    36% {
+        transform: scale(1.05);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    80%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 20px rgba(18, 87, 230, 0.4), 0 0 0 22px rgba(18, 87, 230, 0);
+    }
+}
+
+@keyframes floating-link-blink {
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-link,
+    .floating-link-dot {
+        animation: none;
+    }
+
+    .section-nav-panel {
+        transition: none;
+    }
+}
+
+/* Less of the page is covered where there is no free margin. */
+@media (max-width: 1300px) {
+
+    .floating-link {
+        top: 25vh;
+        right: 12px;
+        width: auto;
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    .floating-link-long {
+        display: none;
+    }
+
+    .floating-link-short {
+        display: inline;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .section-nav-toggle {
+        padding: 12px 5px;
+        font-size: 12px;
+    }
+
+    .floating-link {
+        right: 8px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+@media print {
+
+    .section-nav,
+    .floating-link {
+        display: none;
+    }
+}
+
+/* The V2.0 screenshot is wide, so it takes the full width below the text. */
+.hero-stacked {
+    grid-template-columns: minmax(0, 1fr);
 }

@@ -1,0 +1,9 @@
+<a class="floating-link{% if include.wide %} floating-link-wide{% endif %}{% if include.live %} floating-link-live{% endif %}"
+   href="{{ include.url }}"
+   aria-label="{{ include.label | escape }}"
+   {% if include.external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+    {% if include.live %}<span class="floating-link-dot" aria-hidden="true"></span>{% endif %}
+    <span class="floating-link-long">{{ include.label }}</span>
+    <span class="floating-link-short">{{ include.short }}</span>
+    <span aria-hidden="true">&rarr;</span>
+</a>

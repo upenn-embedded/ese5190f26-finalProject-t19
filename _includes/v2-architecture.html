@@ -1,0 +1,76 @@
+<!-- Two layouts of the same diagram: wide screens and phones (see .arch-wide / .arch-narrow). -->
+<svg class="arch-diagram arch-wide" viewBox="0 0 1160 490" role="img" aria-labelledby="arch-wide-title arch-wide-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="arch-wide-title">EVE V2.0 system architecture</title>
+  <desc id="arch-wide-desc">An ATmega328PB samples the ECG signal and sends COBS frames with CRC-16 over UART to an ESP32-S3. The ESP32-S3 sends them through a WebSocket over TLS to a Spring Boot backend on Google Cloud Run, which forwards them to the React application in the browser. The backend stores recordings in PostgreSQL on Cloud SQL and reads secrets from Secret Manager.</desc>
+  <defs><marker id="arch-wide" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow"/></marker></defs>
+  <rect x="10" y="40" width="400" height="400" rx="12" class="arch-zone"/><text x="26" y="64" class="arch-zone-title" text-anchor="start">DEVICE</text>
+  <rect x="580" y="40" width="270" height="400" rx="12" class="arch-zone"/><text x="596" y="64" class="arch-zone-title" text-anchor="start">GOOGLE CLOUD</text><text x="596" y="81" class="arch-zone-sub" text-anchor="start">TLS terminates at the Cloud Run front end</text>
+  <rect x="985" y="40" width="165" height="400" rx="12" class="arch-zone"/><text x="1001" y="64" class="arch-zone-title" text-anchor="start">USER</text>
+  <text x="495" y="64" class="arch-net-title" text-anchor="middle">PUBLIC NETWORK</text>
+  <text x="917" y="64" class="arch-net-title" text-anchor="middle">PUBLIC NETWORK</text>
+  <rect x="26" y="110" width="150" height="180" rx="8" class="arch-box "/><text x="101.0" y="161.5" class="arch-box-title" text-anchor="middle">ATmega328PB</text><text x="101.0" y="179.5" class="arch-box-text" text-anchor="middle">Bare-metal C</text><text x="101.0" y="196.5" class="arch-box-text" text-anchor="middle">Timer-triggered ADC</text><text x="101.0" y="213.5" class="arch-box-text" text-anchor="middle">R-peak detection</text><text x="101.0" y="230.5" class="arch-box-text" text-anchor="middle">LCD and buzzer</text><text x="101.0" y="247.5" class="arch-box-text" text-anchor="middle">COBS + CRC-16</text>
+  <rect x="256" y="110" width="140" height="180" rx="8" class="arch-box "/><text x="326.0" y="161.5" class="arch-box-title" text-anchor="middle">ESP32-S3</text><text x="326.0" y="179.5" class="arch-box-text" text-anchor="middle">FreeRTOS gateway</text><text x="326.0" y="196.5" class="arch-box-text" text-anchor="middle">Frame extraction</text><text x="326.0" y="213.5" class="arch-box-text" text-anchor="middle">Bounded queue</text><text x="326.0" y="230.5" class="arch-box-text" text-anchor="middle">TLS client</text><text x="326.0" y="247.5" class="arch-box-text" text-anchor="middle">Reconnect policy</text>
+  <rect x="26" y="350" width="150" height="70" rx="8" class="arch-box arch-box-muted"/><text x="101.0" y="380.5" class="arch-box-title" text-anchor="middle">Sensors</text><text x="101.0" y="398.5" class="arch-box-text" text-anchor="middle">ECG input, TMP119</text>
+  <rect x="256" y="350" width="140" height="70" rx="8" class="arch-box arch-box-muted"/><text x="326.0" y="380.5" class="arch-box-title" text-anchor="middle">NVS storage</text><text x="326.0" y="398.5" class="arch-box-text" text-anchor="middle">Wi-Fi, device token</text>
+  <rect x="600" y="110" width="230" height="180" rx="8" class="arch-box "/><text x="715.0" y="161.5" class="arch-box-title" text-anchor="middle">Spring Boot backend</text><text x="715.0" y="179.5" class="arch-box-text" text-anchor="middle">Cloud Run container</text><text x="715.0" y="196.5" class="arch-box-text" text-anchor="middle">Device relay (WebSocket)</text><text x="715.0" y="213.5" class="arch-box-text" text-anchor="middle">REST API</text><text x="715.0" y="230.5" class="arch-box-text" text-anchor="middle">Authentication, ownership</text><text x="715.0" y="247.5" class="arch-box-text" text-anchor="middle">CSRF and rate limits</text>
+  <rect x="600" y="350" width="108" height="70" rx="8" class="arch-box arch-box-muted"/><text x="654.0" y="380.5" class="arch-box-title" text-anchor="middle">PostgreSQL</text><text x="654.0" y="398.5" class="arch-box-text" text-anchor="middle">Cloud SQL</text>
+  <rect x="722" y="350" width="108" height="70" rx="8" class="arch-box arch-box-muted"/><text x="776.0" y="380.5" class="arch-box-title" text-anchor="middle">Secrets</text><text x="776.0" y="398.5" class="arch-box-text" text-anchor="middle">Secret Manager</text>
+  <rect x="998" y="110" width="139" height="180" rx="8" class="arch-box "/><text x="1067.5" y="161.5" class="arch-box-title" text-anchor="middle">React app</text><text x="1067.5" y="179.5" class="arch-box-text" text-anchor="middle">Browser</text><text x="1067.5" y="196.5" class="arch-box-text" text-anchor="middle">COBS decode</text><text x="1067.5" y="213.5" class="arch-box-text" text-anchor="middle">CRC-16 check</text><text x="1067.5" y="230.5" class="arch-box-text" text-anchor="middle">Live waveform</text><text x="1067.5" y="247.5" class="arch-box-text" text-anchor="middle">Record, replay</text>
+  <path d="M176 200H254" class="arch-link " marker-end="url(#arch-wide)"/>
+  <text x="215" y="176" class="arch-link-title" text-anchor="middle">UART</text>
+  <text x="215" y="222" class="arch-link-title" text-anchor="middle"></text>
+  <text x="215" y="190" class="arch-link-text" text-anchor="middle">38400 8N1</text>
+  <text x="215" y="220" class="arch-link-text" text-anchor="middle">Level</text>
+  <text x="215" y="234" class="arch-link-text" text-anchor="middle">shifter</text>
+  <path d="M396 200H598" class="arch-link arch-link-secure" marker-end="url(#arch-wide)"/>
+  <text x="495" y="172" class="arch-link-title" text-anchor="middle">WebSocket over TLS</text><text x="495" y="187" class="arch-link-text" text-anchor="middle">Binary frames</text>
+  <text x="495" y="222" class="arch-link-title" text-anchor="middle">Server: X.509</text><text x="495" y="237" class="arch-link-text" text-anchor="middle">Device: bearer token</text>
+  <path d="M830 165H996" class="arch-link arch-link-secure" marker-end="url(#arch-wide)"/>
+  <text x="917" y="141" class="arch-link-title" text-anchor="middle">WebSocket / TLS</text><text x="917" y="156" class="arch-link-text" text-anchor="middle">Live frames</text>
+  <path d="M832 235H996" class="arch-link arch-link-secure" marker-end="url(#arch-wide)" marker-start="url(#arch-wide)"/>
+  <text x="917" y="211" class="arch-link-title" text-anchor="middle">HTTPS</text><text x="917" y="226" class="arch-link-text" text-anchor="middle">REST API</text>
+  <text x="917" y="254" class="arch-link-text" text-anchor="middle">Session cookie</text>
+  <text x="917" y="269" class="arch-link-text" text-anchor="middle">+ CSRF token</text>
+  <path d="M101 350V292" class="arch-link " marker-end="url(#arch-wide)"/>
+  <path d="M326 350V292" class="arch-link " marker-end="url(#arch-wide)"/>
+  <path d="M654 292V348" class="arch-link arch-link-secure" marker-end="url(#arch-wide)" marker-start="url(#arch-wide)"/>
+  <text x="662" y="324" class="arch-link-text" text-anchor="start">TLS</text>
+  <path d="M776 350V292" class="arch-link " marker-end="url(#arch-wide)"/>
+  <text x="784" y="324" class="arch-link-text" text-anchor="start">IAM</text>
+  <text x="580" y="476" class="arch-foot" text-anchor="middle">Frame: COBS ( type | sequence | payload | CRC-16 ) + 0x00. Forwarded unchanged from the ATmega328PB to the browser.</text>
+</svg>
+
+<svg class="arch-diagram arch-narrow" viewBox="0 0 340 956" role="img" aria-labelledby="arch-narrow-title arch-narrow-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="arch-narrow-title">EVE V2.0 system architecture</title>
+  <desc id="arch-narrow-desc">An ATmega328PB samples the ECG signal and sends COBS frames with CRC-16 over UART to an ESP32-S3. The ESP32-S3 sends them through a WebSocket over TLS to a Spring Boot backend on Google Cloud Run, which forwards them to the React application in the browser. The backend stores recordings in PostgreSQL on Cloud SQL and reads secrets from Secret Manager.</desc>
+  <defs><marker id="arch-narrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow"/></marker></defs>
+  <rect x="6" y="6" width="328" height="390" rx="12" class="arch-zone"/><text x="22" y="30" class="arch-zone-title" text-anchor="start">DEVICE</text>
+  <rect x="6" y="482" width="328" height="232" rx="12" class="arch-zone"/><text x="22" y="506" class="arch-zone-title" text-anchor="start">GOOGLE CLOUD</text>
+  <rect x="6" y="800" width="328" height="150" rx="12" class="arch-zone"/><text x="22" y="824" class="arch-zone-title" text-anchor="start">USER</text>
+  <rect x="22" y="44" width="140" height="64" rx="8" class="arch-box arch-box-muted"/><text x="92.0" y="71.5" class="arch-box-title" text-anchor="middle">Sensors</text><text x="92.0" y="89.5" class="arch-box-text" text-anchor="middle">ECG input, TMP119</text>
+  <rect x="178" y="44" width="140" height="64" rx="8" class="arch-box arch-box-muted"/><text x="248.0" y="71.5" class="arch-box-title" text-anchor="middle">NVS storage</text><text x="248.0" y="89.5" class="arch-box-text" text-anchor="middle">Wi-Fi, device token</text>
+  <rect x="22" y="140" width="296" height="82" rx="8" class="arch-box "/><text x="170.0" y="168.0" class="arch-box-title" text-anchor="middle">ATmega328PB</text><text x="170.0" y="186.0" class="arch-box-text" text-anchor="middle">Bare-metal C, timer-triggered ADC</text><text x="170.0" y="203.0" class="arch-box-text" text-anchor="middle">R-peak detection, COBS + CRC-16</text>
+  <rect x="22" y="296" width="296" height="82" rx="8" class="arch-box "/><text x="170.0" y="324.0" class="arch-box-title" text-anchor="middle">ESP32-S3</text><text x="170.0" y="342.0" class="arch-box-text" text-anchor="middle">FreeRTOS gateway, bounded queue</text><text x="170.0" y="359.0" class="arch-box-text" text-anchor="middle">TLS client, reconnect policy</text>
+  <path d="M92 108V138" class="arch-link " marker-end="url(#arch-narrow)"/>
+  <path d="M170 222V294" class="arch-link " marker-end="url(#arch-narrow)"/>
+  <text x="182" y="254" class="arch-link-title" text-anchor="start">UART, 38400 8N1</text>
+  <text x="182" y="270" class="arch-link-text" text-anchor="start">Level shifter 5 V to 3.3 V</text>
+  <path d="M318 76H330V337H320" class="arch-link" marker-end="url(#arch-narrow)"/>
+  <text x="20" y="424" class="arch-net-title" text-anchor="start">PUBLIC NETWORK</text>
+  <path d="M170 378V534" class="arch-link arch-link-secure" marker-end="url(#arch-narrow)"/>
+  <text x="182" y="440" class="arch-link-title" text-anchor="start">WebSocket over TLS</text>
+  <text x="182" y="456" class="arch-link-text" text-anchor="start">Server: X.509</text>
+  <text x="182" y="471" class="arch-link-text" text-anchor="start">Device: bearer token</text>
+  <rect x="22" y="536" width="296" height="82" rx="8" class="arch-box "/><text x="170.0" y="564.0" class="arch-box-title" text-anchor="middle">Spring Boot backend</text><text x="170.0" y="582.0" class="arch-box-text" text-anchor="middle">Cloud Run, relay and REST API</text><text x="170.0" y="599.0" class="arch-box-text" text-anchor="middle">Authentication, ownership, CSRF</text>
+  <rect x="22" y="646" width="140" height="54" rx="8" class="arch-box arch-box-muted"/><text x="92.0" y="668.5" class="arch-box-title" text-anchor="middle">PostgreSQL</text><text x="92.0" y="686.5" class="arch-box-text" text-anchor="middle">Cloud SQL</text>
+  <rect x="178" y="646" width="140" height="54" rx="8" class="arch-box arch-box-muted"/><text x="248.0" y="668.5" class="arch-box-title" text-anchor="middle">Secrets</text><text x="248.0" y="686.5" class="arch-box-text" text-anchor="middle">Secret Manager</text>
+  <path d="M92 620V644" class="arch-link arch-link-secure" marker-end="url(#arch-narrow)" marker-start="url(#arch-narrow)"/>
+  <path d="M248 646V620" class="arch-link " marker-end="url(#arch-narrow)"/>
+  <text x="20" y="742" class="arch-net-title" text-anchor="start">PUBLIC NETWORK</text>
+  <path d="M170 618V852" class="arch-link arch-link-secure" marker-end="url(#arch-narrow)"/>
+  <text x="182" y="744" class="arch-link-title" text-anchor="start">WebSocket / TLS, HTTPS</text>
+  <text x="182" y="760" class="arch-link-text" text-anchor="start">Session cookie</text>
+  <text x="182" y="775" class="arch-link-text" text-anchor="start">+ CSRF token</text>
+  <rect x="22" y="854" width="296" height="82" rx="8" class="arch-box "/><text x="170.0" y="882.0" class="arch-box-title" text-anchor="middle">React app in the browser</text><text x="170.0" y="900.0" class="arch-box-text" text-anchor="middle">COBS decode, CRC-16 check</text><text x="170.0" y="917.0" class="arch-box-text" text-anchor="middle">Live waveform, record, replay</text>
+</svg>
+

@@ -11,7 +11,7 @@
     <title>{{ page.title }} | {{ site.title }}</title>
 
     <meta name="description"
-          content="{{ site.description }}">
+          content="{{ page.description | default: site.description }}">
 
     <link rel="stylesheet"
           href="{{ '/assets/css/style.css' | relative_url }}">
@@ -21,6 +21,8 @@
 <body>
 
     {% include header.html %}
+
+    {% include section-nav.html %}
 
     <main class="main-content">
         {{ content }}

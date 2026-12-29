@@ -28,7 +28,11 @@ title: Home
     </div>
 
     <div class="hero-actions">
-      <a class="button-primary" href="#demo"> Watch Demo </a>
+      <a class="button-primary" href="{{ '/v2.html' | relative_url }}">
+        Explore EVE V2.0 &rarr;
+      </a>
+
+      <a class="button-secondary" href="#demo"> Watch Demo </a>
 
       <a
         class="button-secondary"
@@ -68,8 +72,100 @@ title: Home
   </p>
 
   <p>
-    EVE is an educational engineering prototype and is not intended for clinical
-    diagnosis.
+    The project began as a team course project (V1.0) and was later extended
+    independently into a wireless, authenticated, cloud-connected system (V2.0).
+  </p>
+
+  <div class="version-grid">
+    <article class="feature-card">
+      <span class="version-tag">V1.0</span>
+      <h3>Course Project</h3>
+
+      <p>
+        Built by Team {{ site.team.number }} for {{ site.team.course }}. An
+        ATmega328PB samples and analyzes the ECG signal on the board, drives a
+        local display, and streams data over USB to a web application running on
+        a local computer.
+      </p>
+
+      <a class="validation-link" href="#demo">See the V1.0 Demo &rarr;</a>
+    </article>
+
+    <article class="feature-card version-card-current">
+      <span class="version-tag">V2.0</span>
+      <h3>Independent Post-Course Extension</h3>
+
+      <p>
+        Led by Xicheng Wang after the course. Adds an ESP32-S3 wireless
+        gateway, TLS with certificate validation, device and user
+        authentication, and deployment on Google Cloud. AI-generated code was
+        used only for this extension, not for V1.0.
+      </p>
+
+      <a class="validation-link" href="{{ '/v2.html' | relative_url }}">
+        Explore EVE V2.0 &rarr;
+      </a>
+    </article>
+  </div>
+
+  <p>
+    The remaining sections of this page document V1.0 as delivered for the
+    course. EVE is an educational engineering prototype and is not intended for
+    clinical diagnosis.
+  </p>
+
+  <h3 class="subsection-title">V1.0 Team Contributions</h3>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>Xicheng Wang</h3>
+      <p>
+        ATmega328PB firmware, integration and wiring of the sensors, display,
+        and buzzer with the board, and the full-stack web application with
+        OpenAI API integration. Validated the software requirements.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Juan Ricardo</h3>
+      <p>
+        Analog signal-conditioning circuit: ECG signal amplification and level
+        shifting for the ADC input. Verified its gain and offset with an
+        oscilloscope.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Eric Yao</h3>
+      <p>
+        Enclosure CAD design and laser-cut fabrication. Verified the TMP119 I2C
+        communication, supply and logic levels, and buzzer signal with
+        measurements.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================
+     Industry Recognition
+     ========================= -->
+
+<section class="content-section" id="recognition">
+  <p class="section-number">02 / RECOGNITION</p>
+
+  <h2>Industry Recognition — Lutron</h2>
+
+  <p>
+    At the University of Pennsylvania's ESE 5190 Smart Devices final
+    demonstration in Fall 2026, EVE received a team award from visiting
+    engineers from Lutron Electronics in recognition of the project's
+    engineering achievements and working prototype.
+  </p>
+
+  <p class="scope-note">
+    This recognition was awarded to Team T19 — The Resistance for the original
+    EVE course project (V1.0), prior to the subsequent independent technical
+    expansion.
   </p>
 </section>
 
@@ -78,7 +174,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="demo">
-  <p class="section-number">02 / DEMONSTRATION</p>
+  <p class="section-number">03 / DEMONSTRATION</p>
 
   <h2>Final Product Demonstration</h2>
 
@@ -90,7 +186,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="architecture">
-  <p class="section-number">03 / ARCHITECTURE</p>
+  <p class="section-number">04 / ARCHITECTURE</p>
 
   <h2>System Architecture</h2>
 
@@ -121,7 +217,7 @@ title: Home
 
       <p>
         Real-time ECG visualization, vital-sign display, session recording,
-        storage, and replay.
+        storage, and replay, with AI session analysis through the OpenAI API.
       </p>
     </article>
   </div>
@@ -132,7 +228,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="features">
-  <p class="section-number">04 / FEATURES</p>
+  <p class="section-number">05 / FEATURES</p>
 
   <h2>System Features</h2>
 
@@ -172,6 +268,17 @@ title: Home
       <h3>Session Management</h3>
       <p>ECG recording, storage, and replay.</p>
     </article>
+
+    <article class="feature-card feature-card-wide">
+      <strong class="feature-value">OpenAI API</strong>
+      <h3>AI Session Analysis</h3>
+      <p>
+        Explains a finished recording in plain language and answers follow-up
+        questions. The model receives measurement statistics, not the raw ECG
+        waveform. Its output is for reference only and is not a medical
+        diagnosis.
+      </p>
+    </article>
   </div>
 </section>
 
@@ -180,7 +287,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="gallery">
-  <p class="section-number">05 / GALLERY</p>
+  <p class="section-number">06 / GALLERY</p>
 
   <h2>Final Product Gallery</h2>
 
@@ -192,7 +299,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="validation">
-    <p class="section-number">06 / VALIDATION</p>
+    <p class="section-number">07 / VALIDATION</p>
 
     <h2>Requirements Validation</h2>
 
@@ -288,7 +395,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="conclusion">
-    <p class="section-number">07 / REFLECTION</p>
+    <p class="section-number">08 / REFLECTION</p>
 
     <h2>Conclusion</h2>
 
@@ -310,6 +417,7 @@ title: Home
                 <li>Analog signal conditioning</li>
                 <li>Embedded and web application integration</li>
                 <li>Reliable communication protocols</li>
+                <li>AI session analysis with the OpenAI API</li>
             </ul>
         </article>
 
@@ -327,8 +435,13 @@ title: Home
         <article class="feature-card">
             <h3>Future Development</h3>
 
+            <p class="card-note">As planned at the end of V1.0</p>
+
             <ul>
-                <li>Cloud deployment on AWS or Google Cloud</li>
+                <li>
+                    Cloud deployment on AWS or Google Cloud
+                    <a class="status-tag" href="{{ '/v2.html' | relative_url }}">Completed in V2.0</a>
+                </li>
                 <li>Independent ECG signal isolation</li>
                 <li>Improved enclosure design</li>
             </ul>
@@ -348,7 +461,7 @@ title: Home
      ========================= -->
 
 <section class="content-section" id="documentation">
-  <p class="section-number">08 / DOCUMENTATION</p>
+  <p class="section-number">09 / DOCUMENTATION</p>
 
   <h2>Full Project Documentation</h2>
 
@@ -381,3 +494,6 @@ title: Home
     </a>
   </div>
 </section>
+
+{% assign v2_url = '/v2.html' | relative_url %}
+{% include floating-link.html url=v2_url label="Explore the latest V2.0 upgrade" short="Explore V2.0" wide=true %}

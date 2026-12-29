@@ -1,0 +1,727 @@
+---
+layout: default
+title: V2.0 Upgrade
+description: "EVE V2.0: ESP32-S3 wireless gateway, TLS with certificate validation, device and user authentication, and Google Cloud deployment for an ATmega328PB ECG monitor."
+---
+
+{% assign v2 = site.data.v2 %}
+
+<!-- =========================
+     Page Header
+     ========================= -->
+
+<section class="hero hero-stacked" id="v2-home">
+  <div class="hero-information">
+    <p class="eyebrow">Independent Post-Course Extension</p>
+
+    <h1>EVE V2.0</h1>
+
+    <h2>Secure Wireless ECG Monitoring, from MCU to Cloud</h2>
+
+    <p class="hero-course">
+      Led by Xicheng Wang, building on the V1.0 course project by Team
+      {{ site.team.number }}
+    </p>
+
+    <div class="team-members">
+      <span class="team-member">Embedded C</span>
+      <span class="team-member">FreeRTOS</span>
+      <span class="team-member">ESP32-S3</span>
+      <span class="team-member">TLS / X.509</span>
+      <span class="team-member">Spring Boot</span>
+      <span class="team-member">Google Cloud</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="button-primary" href="#v2-security">Security Architecture</a>
+      <a class="button-secondary" href="#v2-validation">Test Results</a>
+      <a class="button-secondary" href="#v2-links">Live App &amp; Source</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    {% include media-image.html path=v2.screenshot.path
+    caption=v2.screenshot.caption %}
+  </div>
+</section>
+
+<!-- =========================
+     01. Project Overview
+     ========================= -->
+
+<section class="content-section" id="v2-overview">
+  <p class="section-number">01 / OVERVIEW</p>
+
+  <h2>Project Overview</h2>
+
+  <p>
+    EVE V1.0 measured an ECG signal on an ATmega328PB and showed it in a browser
+    on the computer it was plugged into. V2.0 removes the cable. The same board
+    now sends its data through a wireless gateway to a cloud backend, and only
+    the signed-in owner of the device can view it.
+  </p>
+
+  <p>
+    Sending health-related data over a public network changes the engineering
+    problem. The work in V2.0 is therefore about security, fault handling, and
+    keeping real-time acquisition independent of the network.
+  </p>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>Wireless Gateway</h3>
+      <p>
+        New ESP32-S3 firmware in C on FreeRTOS. It receives UART frames, manages
+        Wi-Fi, validates the server, and streams over TLS.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Security</h3>
+      <p>
+        Separate mechanisms for transport encryption, device identity, user
+        login, and access control.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Cloud Deployment</h3>
+      <p>
+        A Spring Boot backend and React frontend in one container on Google
+        Cloud Run, with PostgreSQL on Cloud SQL.
+      </p>
+    </article>
+  </div>
+
+  <p class="scope-note">
+    <strong>How it was built:</strong> Xicheng Wang directed V2.0 independently
+    after the course, using AI-generated code. This applies only to the V2.0
+    additions, not to V1.0 or its ATmega328PB firmware. Test results and their
+    conditions are listed under <a href="#v2-validation">Validation &amp; Testing</a>.
+  </p>
+
+  <p class="scope-note">
+    <strong>What did not change:</strong> the ATmega328PB application firmware
+    and its frame format are carried over from V1.0 without functional changes.
+    The board was already verified, so V2.0 adds security in the gateway and
+    backend.
+  </p>
+</section>
+
+<!-- =========================
+     02. System Architecture
+     ========================= -->
+
+<section class="content-section" id="v2-architecture">
+  <p class="section-number">02 / ARCHITECTURE</p>
+
+  <h2>System Architecture</h2>
+
+  <figure class="arch-figure">
+    {% include v2-architecture.html %}
+
+    <figcaption>
+      Dashed outlines are trust boundaries. Teal links are encrypted with TLS.
+    </figcaption>
+  </figure>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>Live Data</h3>
+      <p>
+        One UART frame becomes one binary WebSocket message. The backend checks
+        size and rate, then forwards the bytes unchanged to the owner's open
+        pages. It does not parse or store the live stream.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Recordings</h3>
+      <p>
+        The browser decodes the frames and uploads recordings through the REST
+        API about once per second. The backend stores them in PostgreSQL for
+        replay and CSV export.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Time Base</h3>
+      <p>
+        Every sample carries an index from the MCU, where one step equals 4 ms.
+        Lost data appears as a gap in the index, so network delay cannot distort
+        R–R intervals.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================
+     03. Embedded Firmware
+     ========================= -->
+
+<section class="content-section" id="v2-firmware">
+  <p class="section-number">03 / FIRMWARE</p>
+
+  <h2>Embedded Firmware &amp; Wireless Gateway</h2>
+
+  <div class="firmware-grid">
+    <article class="feature-card">
+      <span class="version-tag">Carried over from V1.0</span>
+      <h3>ATmega328PB, Bare-Metal C</h3>
+
+      <ul class="detail-list">
+        <li>
+          <strong>Timer-triggered ADC.</strong> Timer1 starts each conversion in
+          hardware at 250 Hz, so software delays do not add sampling jitter.
+        </li>
+        <li>
+          <strong>Short interrupts.</strong> The ADC interrupt stores one sample
+          and its index. The UART interrupt sends one queued byte. All other work
+          runs in the main loop.
+        </li>
+        <li>
+          <strong>Ring buffers.</strong> 64 samples (256 ms) between the ADC and
+          the main loop, and 256 bytes for UART transmission. A frame is written
+          whole or not at all.
+        </li>
+        <li>
+          <strong>Atomic access.</strong> An 8-bit CPU needs several instructions
+          to read a 32-bit value, and an interrupt can change it in between. The
+          sample counter and the UART buffer level are therefore read in atomic
+          blocks. The ring buffers need no lock: each has one writer, one reader,
+          and single-byte indexes.
+        </li>
+        <li>
+          <strong>Integer ECG processing.</strong> A Pan–Tompkins detector with
+          band-pass filter, derivative, squaring, 150 ms integration, and an
+          adaptive threshold. No floating point.
+        </li>
+        <li>
+          <strong>Cooperative display updates.</strong> The LCD is drawn in small
+          steps so that no single step blocks sampling or detection.
+        </li>
+      </ul>
+    </article>
+
+    <article class="feature-card version-card-current">
+      <span class="version-tag">New in V2.0</span>
+      <h3>ESP32-S3, FreeRTOS</h3>
+
+      <ul class="detail-list">
+        <li>
+          <strong>Separate tasks.</strong> UART reception runs at a higher
+          priority than the network task. A 50-frame queue connects them.
+        </li>
+        <li>
+          <strong>Frame extraction.</strong> Splits the byte stream at each 0x00
+          delimiter, discards oversized input, and recovers at the next frame.
+          The CRC is checked by the browser, not the gateway.
+        </li>
+        <li>
+          <strong>Fault handling.</strong> Retry delays grow from 1 to 60
+          seconds. WebSocket ping and pong detect a connection that has died
+          silently.
+        </li>
+        <li>
+          <strong>Explicit failure reasons.</strong> A wrong Wi-Fi password, an
+          invalid certificate, and a revoked token are reported as different
+          states.
+        </li>
+        <li>
+          <strong>Provisioning over USB.</strong> Wi-Fi credentials and the
+          device token are entered on a serial console with hidden input and
+          stored in NVS. They are not in the source code or logs.
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="subsection-title">Resource Budget</h3>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Resource</th>
+          <th scope="col">Use</th>
+          <th scope="col">Design decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ATmega328PB flash</th>
+          <td data-label="Use">9,328 of 32,768 bytes (28%)</td>
+          <td data-label="Design decision">The LCD font table is kept in flash instead of SRAM.</td>
+        </tr>
+        <tr>
+          <th scope="row">ATmega328PB static SRAM</th>
+          <td data-label="Use">1,475 of 2,048 bytes (72%)</td>
+          <td data-label="Design decision">No dynamic allocation. Filter history uses fixed-size buffers.</td>
+        </tr>
+        <tr>
+          <th scope="row">UART bandwidth</th>
+          <td data-label="Use">About 21% of 38,400 baud</td>
+          <td data-label="Design decision">Ten samples per frame keep framing overhead low.</td>
+        </tr>
+        <tr>
+          <th scope="row">ESP32-S3 frame queue</th>
+          <td data-label="Use">50 frames, about 2 seconds</td>
+          <td data-label="Design decision">Bounded memory. The oldest frame is dropped when it is full.</td>
+        </tr>
+        <tr>
+          <th scope="row">ESP32-S3 UART buffer</th>
+          <td data-label="Use">2,048 bytes, about 0.5 seconds</td>
+          <td data-label="Design decision">Absorbs short scheduling delays of the receive task.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- =========================
+     04. Security Architecture
+     ========================= -->
+
+<section class="content-section" id="v2-security">
+  <p class="section-number">04 / SECURITY</p>
+
+  <h2>Security Architecture</h2>
+
+  <p>
+    Each mechanism answers one question. They are listed separately because none
+    of them replaces another: an encrypted connection does not prove who the
+    device is, and a valid login does not grant access to another user's data.
+  </p>
+
+  <div class="security-layers">
+    <article class="security-layer">
+      <div class="security-question">
+        <h3>Transport Encryption &amp; Server Identity</h3>
+        <p>Can someone on the network read or alter the data, or pose as the server?</p>
+      </div>
+      <div class="security-answer">
+        <ul class="detail-list">
+          <li>
+            TLS protects the gateway, browser, and database connections.
+          </li>
+          <li>
+            The ESP32-S3 validates the server's X.509 certificate chain,
+            hostname, and validity dates before it sends the device token.
+          </li>
+          <li>
+            The clock is set over SNTP first, because validity dates cannot be
+            checked without the time.
+          </li>
+        </ul>
+        <p class="security-limit">
+          <strong>Limit:</strong> this is transport encryption, not end-to-end
+          encryption. TLS ends at the Cloud Run front end and the backend handles
+          readable data.
+        </p>
+      </div>
+    </article>
+
+    <article class="security-layer">
+      <div class="security-question">
+        <h3>Device Authentication</h3>
+        <p>Which device is connecting?</p>
+      </div>
+      <div class="security-answer">
+        <ul class="detail-list">
+          <li>
+            Every device has its own token made from 256 random bits. It is shown
+            once and sent only inside the TLS connection.
+          </li>
+          <li>
+            The database stores its SHA-256 hash, so a leaked table cannot be used
+            to connect. A fast hash is suitable because the token is random and
+            cannot be guessed.
+          </li>
+          <li>
+            Deleting a device revokes its token and closes its open connection.
+            Other devices are not affected.
+          </li>
+        </ul>
+        <p class="security-limit">
+          <strong>Limit:</strong> the token proves possession, not hardware
+          identity. Someone with physical access can extract it from flash.
+        </p>
+      </div>
+    </article>
+
+    <article class="security-layer">
+      <div class="security-question">
+        <h3>User Authentication</h3>
+        <p>Who is using the web application?</p>
+      </div>
+      <div class="security-answer">
+        <ul class="detail-list">
+          <li>
+            Passwords are stored as salted BCrypt hashes. BCrypt is slow by
+            design, which suits passwords chosen by people.
+          </li>
+          <li>
+            Sessions are kept on the server. The cookie is HttpOnly, Secure, and
+            SameSite=Lax, and the session ID changes at login.
+          </li>
+          <li>
+            Five failed attempts lock a username for 15 minutes. Unknown users and
+            wrong passwords get the same response.
+          </li>
+        </ul>
+        <p class="security-limit">
+          <strong>Limit:</strong> there is no multi-factor login, and password
+          resets are performed by an administrator.
+        </p>
+      </div>
+    </article>
+
+    <article class="security-layer">
+      <div class="security-question">
+        <h3>Authorization</h3>
+        <p>May this user access this device or recording?</p>
+      </div>
+      <div class="security-answer">
+        <ul class="detail-list">
+          <li>
+            Access is denied by default. Only the web page files, login,
+            registration, and the token-checked device endpoint are reachable
+            without a session.
+          </li>
+          <li>
+            Every lookup includes the owner. Another user's item returns 404, the
+            same as one that does not exist.
+          </li>
+          <li>
+            The live WebSocket checks the session, the page origin, and device
+            ownership before the connection is opened.
+          </li>
+        </ul>
+        <p class="security-limit">
+          <strong>Verified by:</strong> an automated test that enumerates the API
+          endpoints and calls them without a login and as a different user.
+        </p>
+      </div>
+    </article>
+
+    <article class="security-layer security-layer-plain">
+      <div class="security-question">
+        <h3>Data Integrity</h3>
+        <p>Was a frame damaged or lost on the way?</p>
+      </div>
+      <div class="security-answer">
+        <ul class="detail-list">
+          <li>
+            CRC-16 detects accidental corruption, such as noise on the UART line.
+          </li>
+          <li>
+            Sequence numbers and sample indexes reveal missing frames and samples.
+          </li>
+        </ul>
+        <p class="security-limit">
+          <strong>Not a security control:</strong> CRC-16 has no key, so anyone
+          can compute a valid value. Protection against deliberate changes on the
+          network comes from TLS.
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="subsection-title">How a Device Connects</h3>
+
+  <ol class="flow-steps">
+    <li>
+      <strong>Join Wi-Fi</strong>
+      <span>Requires WPA2 or later when a password is set.</span>
+    </li>
+    <li>
+      <strong>Set the clock</strong>
+      <span>SNTP runs before the first TLS connection.</span>
+    </li>
+    <li>
+      <strong>Verify the server</strong>
+      <span>Certificate chain, hostname, and dates. A failure ends the attempt.</span>
+    </li>
+    <li>
+      <strong>Present the token</strong>
+      <span>Bearer token in the WebSocket upgrade request, encrypted by TLS.</span>
+    </li>
+    <li>
+      <strong>Backend decides</strong>
+      <span>Hash and look up the token. Unknown or revoked returns 401.</span>
+    </li>
+    <li>
+      <strong>Stream frames</strong>
+      <span>Forwarded only to signed-in pages of the device owner.</span>
+    </li>
+  </ol>
+
+  <h3 class="subsection-title">Supporting Controls</h3>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>CSRF Protection</h3>
+      <p>
+        Every write request needs a token that another website cannot read.
+        WebSockets are not covered by that token, so the server checks their
+        Origin header instead.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Secret Management</h3>
+      <p>
+        Cloud credentials are held in Secret Manager. The runtime account can read
+        only the secrets it needs, and the build account can read none. The
+        deployment script checks the upload list and scans it for keys.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>Abuse Limits</h3>
+      <p>
+        Device messages are limited to 128 bytes and an average of 100 per second.
+        Connections that exceed a limit, stop responding, or read too slowly are
+        closed.
+      </p>
+    </article>
+  </div>
+
+  <div class="limits-card">
+    <h3>Known Limitations</h3>
+    <p>
+      EVE V2.0 is a prototype. These items are not implemented and would be the
+      next steps for a production device.
+    </p>
+    <ul class="detail-list">
+      <li>Secure boot and flash encryption. Credentials in NVS are not encrypted.</li>
+      <li>Signed over-the-air updates.</li>
+      <li>Per-device certificates or hardware-backed keys instead of bearer tokens.</li>
+      <li>Authenticated network time. SNTP responses are not signed.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================
+     05. Engineering Challenges
+     ========================= -->
+
+<section class="content-section" id="v2-challenges">
+  <p class="section-number">05 / ENGINEERING</p>
+
+  <h2>Engineering Challenges &amp; Solutions</h2>
+
+  <div class="challenge-list">
+    {% for item in v2.challenges %}
+
+    <article class="challenge">
+      <h3>{{ item.title }}</h3>
+
+      <dl>
+        <div>
+          <dt>Problem</dt>
+          <dd>{{ item.problem }}</dd>
+        </div>
+        <div>
+          <dt>Root Cause</dt>
+          <dd>{{ item.cause }}</dd>
+        </div>
+        <div>
+          <dt>Solution</dt>
+          <dd>{{ item.solution }}</dd>
+        </div>
+        <div>
+          <dt>Validation</dt>
+          <dd>
+            {{ item.validation }}
+            <span class="environment-tag">{{ item.environment }}</span>
+          </dd>
+        </div>
+      </dl>
+    </article>
+
+    {% endfor %}
+  </div>
+</section>
+
+<!-- =========================
+     06. Validation & Testing
+     ========================= -->
+
+<section class="content-section" id="v2-validation">
+  <p class="section-number">06 / VALIDATION</p>
+
+  <h2>Validation &amp; Testing</h2>
+
+  <p>
+    Each result names the environment it was measured in. Inputs were synthetic
+    ECG or a signal generator. V2.0 has not been tested on people and is not
+    clinically validated.
+  </p>
+
+  <div class="feature-grid">
+    {% for result in v2.results %}
+
+    <article class="feature-card result-card">
+      <span class="environment-tag">{{ result.environment }}</span>
+      <strong class="feature-value">{{ result.value }}</strong>
+      <h3>{{ result.title }}</h3>
+      <p>{{ result.text }}</p>
+    </article>
+
+    {% endfor %}
+  </div>
+
+  <h3 class="subsection-title">Test Record</h3>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">Environment</th>
+          <th scope="col">Setup</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in v2.tests %}
+        <tr>
+          <th scope="row">{{ test.area }}</th>
+          <td data-label="Environment">{{ test.environment }}</td>
+          <td data-label="Setup">{{ test.setup }}</td>
+          <td data-label="Result">{{ test.result }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <dl class="environment-key">
+    <div>
+      <dt>Hardware</dt>
+      <dd>Physical ATmega328PB and ESP32-S3 boards</dd>
+    </div>
+    <div>
+      <dt>Offline</dt>
+      <dd>Firmware source compiled and run on a computer</dd>
+    </div>
+    <div>
+      <dt>Simulated device</dt>
+      <dd>A program that sends the same frames as the boards</dd>
+    </div>
+    <div>
+      <dt>Cloud</dt>
+      <dd>The deployed Google Cloud Run service</dd>
+    </div>
+  </dl>
+
+  <p class="scope-note">
+    <strong>Not yet tested:</strong> long-duration stability, server load, and
+    end-to-end latency.
+  </p>
+</section>
+
+<!-- =========================
+     07. Version Comparison
+     ========================= -->
+
+<section class="content-section" id="v2-comparison">
+  <p class="section-number">07 / COMPARISON</p>
+
+  <h2>V1.0 vs. V2.0</h2>
+
+  <div class="table-scroll">
+    <table class="data-table comparison-table">
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">V1.0 Course Project</th>
+          <th scope="col">V2.0 Independent Extension</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in v2.comparison %}
+        <tr>
+          <th scope="row">{{ row.area }}</th>
+          <td data-label="V1.0">{{ row.v1 }}</td>
+          <td data-label="V2.0">{{ row.v2 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- =========================
+     08. Live Demo & Source Code
+     ========================= -->
+
+<section class="content-section" id="v2-links">
+  <p class="section-number">08 / DEMO &amp; SOURCE</p>
+
+  <h2>Live Demo &amp; Source Code</h2>
+
+  <div class="firmware-grid">
+    <article class="feature-card">
+      <span class="version-tag">V2.0</span>
+      <h3>Live Application</h3>
+      <p>
+        The deployed service on Google Cloud Run. Viewing data requires an
+        account, and registration is by invitation. The service scales to zero
+        when idle, so the first page load can take up to 20 seconds.
+      </p>
+      <a class="validation-link" href="{{ v2.links.live_app }}" target="_blank" rel="noopener noreferrer">
+        Open the V2.0 Application &rarr;
+      </a>
+    </article>
+
+    <article class="feature-card">
+      <span class="version-tag">V2.0</span>
+      <h3>Gateway, Backend, and Frontend Source</h3>
+      {% if v2.links.source_code and v2.links.source_code != "" %}
+      <p>ESP32-S3 firmware, Spring Boot backend, React frontend, and deployment scripts.</p>
+      <a class="validation-link" href="{{ v2.links.source_code }}" target="_blank" rel="noopener noreferrer">
+        View the V2.0 Source &rarr;
+      </a>
+      {% else %}
+      <p>
+        ESP32-S3 firmware, Spring Boot backend, React frontend, and deployment
+        scripts. This source code is not public yet.
+      </p>
+      {% endif %}
+    </article>
+
+    <article class="feature-card">
+      <span class="version-tag">V1.0 and V2.0</span>
+      <h3>ATmega328PB Firmware Source</h3>
+      <p>
+        Sampling, R-peak detection, display, and framing code used by both
+        versions. The folder name refers to a course milestone, not to EVE V2.0.
+      </p>
+      <a class="validation-link" href="{{ v2.links.mcu_firmware }}" target="_blank" rel="noopener noreferrer">
+        View the MCU Firmware &rarr;
+      </a>
+    </article>
+
+    <article class="feature-card">
+      {% if v2.links.demo_video and v2.links.demo_video != "" %}
+      <span class="version-tag">V2.0</span>
+      <h3>Demo Video</h3>
+      <p>Wireless operation of EVE V2.0.</p>
+      <a class="validation-link" href="{{ v2.links.demo_video }}" target="_blank" rel="noopener noreferrer">
+        Watch the V2.0 Demo &rarr;
+      </a>
+      {% else %}
+      <span class="version-tag">V1.0</span>
+      <h3>Course Demo Video</h3>
+      <p>The original device with its USB connection and on-device display.</p>
+      <a class="validation-link" href="{{ '/' | relative_url }}#demo">
+        Watch the V1.0 Demo &rarr;
+      </a>
+      {% endif %}
+    </article>
+  </div>
+</section>
+
+{% include floating-link.html url=v2.links.live_app label="Open the live V2.0 app" short="Live App" live=true external=true %}
